@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Korean Vocab</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, sans-serif;
+  background: #111;
+  color: #f0ede8;
+  min-height: 100vh;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* NAV */
+.nav {
+  background: #1a1a1a;
+  border-bottom: 1px solid #333;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nav-title { font-size: 1.1rem; font-weight: 700; color: #f0a87e; }
+.nav-timer { font-size: 0.8rem; color: #888; }
+.nav-timer b { color: #e8624a; }
+
+/* TABS */
+.tabs {
+  display: flex;
+  background: #1a1a1a;
+  border-bottom: 1px solid #333;
+}
+.tabs button {
+  flex: 1;
+  padding: 14px 4px;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: #888;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: -apple-system, sans-serif;
+}
+.tabs button.active {
+  color: #e8624a;
+  border-bottom-color: #e8624a;
+}
+
+/* MAIN */
+.main { padding: 16px; max-width: 600px; margin: 0 auto; }
+
+/* CATEGORY SCROLL */
+.cat-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  white-space: nowrap;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+.cat-scroll button {
+  display: inline-block;
+  padding: 7px 14px;
+  margin-right: 6px;
+  background: #222;
+  border: 1px solid #444;
+  border-radius: 20px;
+  color: #aaa;
+  font-size: 0.75rem;
+  cursor: pointer;
+  font-family: -apple-system, sans-serif;
+  white-space: nowrap;
+}
+.cat-scroll button.active {
+  background: #e8624a;
+  border-color: #e8624a;
+  color: white;
+}
+
+/* PROGRESS */
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.progress-bar {
+  flex: 1;
+  height: 6px;
+  background: #333;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: #e8624a;
+  border-radius: 3px;
+  transition: width 0.3s;
+}
+.progress-label { font-size: 0.75rem; color: #888; white-space: nowrap; }
+
+/* STATS */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.stat {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+}
+.stat-n { font-size: 1.4rem; font-weight: 700; }
+.stat-l { font-size: 0.6rem; color: #888; text-transform: uppercase; margin-top: 2px; }
+
+/* CARD */
+.card {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 16px;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px;
+  text-align: center;
+  margin-bottom: 12px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  gap: 10px;
+}
+.card:active { background: #222; }
+.card-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #888;
+  background: #2a2a2a;
+  border: 1px solid #444;
+  padding: 3px 10px;
+  border-radius: 10px;
+}
+.card-label.cat { color: #e8624a; border-color: #5a2a1a; background: #2a1a10; }
+.card-kor {
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: #f0ede8;
+  line-height: 1.2;
+}
+.card-eng {
+  font-size: 1.5rem;
+  color: #f0ede8;
+  font-style: italic;
+}
+.card-rom { font-size: 0.9rem; color: #f0a87e; }
+.card-hint { font-size: 0.65rem; color: #555; text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* RATE BUTTONS */
+.rate-hint { text-align: center; font-size: 0.7rem; color: #666; margin-bottom: 8px; min-height: 18px; }
+.rate-row { display: flex; gap: 10px; margin-bottom: 14px; }
+.rate-row button {
+  flex: 1;
+  padding: 18px 8px;
+  border-radius: 12px;
+  border: 1px solid;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: -apple-system, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.rate-row button:active { opacity: 0.7; }
+.btn-again { background: rgba(220,60,60,0.1); border-color: rgba(220,60,60,0.5); color: #e05a5a; }
+.btn-hard  { background: rgba(240,168,126,0.1); border-color: rgba(240,168,126,0.5); color: #f0a87e; }
+.btn-good  { background: rgba(80,180,120,0.1); border-color: rgba(80,180,120,0.5); color: #5bbf8a; }
+
+/* DIRECTION TOGGLE */
+.dir-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 0.7rem;
+  color: #888;
+}
+.dir-row button {
+  padding: 6px 14px;
+  background: #222;
+  border: 1px solid #444;
+  border-radius: 20px;
+  color: #aaa;
+  font-size: 0.7rem;
+  cursor: pointer;
+  font-family: -apple-system, sans-serif;
+}
+.dir-row button.active { background: #e8624a; border-color: #e8624a; color: white; }
+
+/* QUIZ */
+.quiz-q {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 16px;
+  padding: 28px 20px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+.quiz-prompt { font-size: 0.65rem; color: #888; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px; }
+.quiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.quiz-opt {
+  padding: 16px 10px;
+  background: #1a1a1a;
+  border: 1px solid #444;
+  border-radius: 12px;
+  color: #f0ede8;
+  font-size: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+  line-height: 1.3;
+  font-family: -apple-system, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.quiz-opt:active { background: #2a2a2a; }
+.quiz-opt.correct { border-color: #5bbf8a; background: rgba(80,180,120,0.12); color: #5bbf8a; }
+.quiz-opt.wrong   { border-color: #e05a5a; background: rgba(220,60,60,0.12); color: #e05a5a; }
+.quiz-fb { text-align: center; font-size: 0.8rem; min-height: 22px; color: #888; }
+.quiz-fb.ok { color: #5bbf8a; } .quiz-fb.no { color: #e05a5a; }
+
+/* BROWSE */
+.browse-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px,1fr));
+  gap: 8px;
+}
+.browse-card {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 12px;
+}
+.browse-kor { font-size: 1.1rem; font-weight: 700; margin-bottom: 3px; }
+.browse-rom { font-size: 0.68rem; color: #f0a87e; }
+.browse-eng { font-size: 0.75rem; color: #aaa; margin-top: 3px; }
+.browse-cat { font-size: 0.58rem; color: #555; margin-top: 4px; text-transform: uppercase; }
+
+/* DONE */
+.done {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 16px;
+  padding: 40px 24px;
+  text-align: center;
+  display: none;
+}
+.done.show { display: block; }
+.done-title { font-size: 1.5rem; font-weight: 700; margin: 12px 0 8px; }
+.done-stats { font-size: 0.85rem; color: #aaa; line-height: 1.8; margin-bottom: 20px; }
+.done button {
+  padding: 14px 32px;
+  background: #e8624a;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: -apple-system, sans-serif;
+}
+
+/* HIDDEN */
+.hidden { display: none !important; }
+
+@media (max-width: 400px) {
+  .stats { grid-template-columns: repeat(2,1fr); }
+  .quiz-opts { grid-template-columns: 1fr; }
+  .card-kor { font-size: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-title">🇰🇷 Korean Vocab</div>
+  <div class="nav-timer">Session: <b id="timer">00:00</b></div>
+</div>
+
+<div class="tabs">
+  <button id="tabFlash" class="active" onclick="switchTab('flash')">⚡ Flashcards</button>
+  <button id="tabQuiz"  onclick="switchTab('quiz')">🎯 Quiz</button>
+  <button id="tabBrowse" onclick="switchTab('browse')">📖 Browse</button>
+</div>
+
+<div class="main">
+
+  <!-- CATEGORY FILTER -->
+  <div class="cat-scroll" id="catRow"></div>
+
+  <!-- DIR TOGGLE (flash + quiz only) -->
+  <div class="dir-row" id="dirRow">
+    <span>Direction:</span>
+    <button id="dirKE" class="active" onclick="setDir('ke')">Korean → English</button>
+    <button id="dirEK" onclick="setDir('ek')">English → Korean</button>
+  </div>
+
+  <!-- PROGRESS (flash + quiz only) -->
+  <div class="progress-row" id="progressRow">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    <span class="progress-label" id="progressLabel">0 / 0</span>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><div class="stat-n" id="sTotal" style="color:#f0ede8">0</div><div class="stat-l">Total</div></div>
+    <div class="stat"><div class="stat-n" id="sGood" style="color:#5bbf8a">0</div><div class="stat-l">Got it</div></div>
+    <div class="stat"><div class="stat-n" id="sHard" style="color:#f0a87e">0</div><div class="stat-l">Hard</div></div>
+    <div class="stat"><div class="stat-n" id="sWrong" style="color:#e05a5a">0</div><div class="stat-l">Again</div></div>
+  </div>
+
+  <!-- FLASHCARD -->
+  <div id="flashPanel">
+    <div class="card" id="card" onclick="flipCard()">
+      <div class="card-label" id="cardLabel">Korean</div>
+      <div id="cardMain" class="card-kor">—</div>
+      <div id="cardSub" class="card-rom"></div>
+      <div class="card-hint" id="cardHint">tap to reveal</div>
+    </div>
+    <div class="rate-hint" id="rateHint"></div>
+    <div class="rate-row hidden" id="rateRow">
+      <button class="btn-again" onclick="rate('wrong')">✗ Again</button>
+      <button class="btn-hard"  onclick="rate('hard')">~ Hard</button>
+      <button class="btn-good"  onclick="rate('good')">✓ Got It</button>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quizPanel" class="hidden">
+    <div class="quiz-q">
+      <div class="quiz-prompt" id="quizPrompt">What does this mean?</div>
+      <div id="quizWord" class="card-kor" style="margin-bottom:6px">—</div>
+      <div id="quizRom" class="card-rom"></div>
+    </div>
+    <div class="quiz-opts" id="quizOpts"></div>
+    <div class="quiz-fb" id="quizFb"></div>
+  </div>
+
+  <!-- BROWSE -->
+  <div id="browsePanel" class="hidden">
+    <div class="browse-list" id="browseList"></div>
+  </div>
+
+  <!-- DONE -->
+  <div class="done" id="donePanel">
+    <div style="font-size:2.5rem">🎉</div>
+    <div class="done-title">Session Complete!</div>
+    <div class="done-stats" id="doneStats"></div>
+    <button onclick="restart()">Start Again</button>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+const vocab = [
+  {kor:'말해요',rom:'malhaeyo',eng:'to speak',cat:'Classroom Verbs'},
+  {kor:'들으세요',rom:'deureuseyo',eng:'to listen',cat:'Classroom Verbs'},
+  {kor:'쓰세요',rom:'sseuseyo',eng:'to write',cat:'Classroom Verbs'},
+  {kor:'읽으세요',rom:'ilgeuseyo',eng:'to read',cat:'Classroom Verbs'},
+  {kor:'따라하세요',rom:'ttarahaseyo',eng:'repeat after me',cat:'Classroom Verbs'},
+  {kor:'알아요',rom:'arayo',eng:'to know',cat:'Classroom Verbs'},
+  {kor:'몰라요',rom:'mollayo',eng:'don’t know',cat:'Classroom Verbs'},
+  {kor:'한국 – 한국 사람',rom:'hanguk – hanguk saram',eng:'Korea – Korean',cat:'Countries'},
+  {kor:'영국 – 영국 사람',rom:'yeongguk – yeongguk saram',eng:'Britain – British',cat:'Countries'},
+  {kor:'프랑스 – 프랑스 사람',rom:'peurangseu – peurangseu saram',eng:'France – French',cat:'Countries'},
+  {kor:'중국 – 중국 사람',rom:'jungguk – jungguk saram',eng:'China – Chinese',cat:'Countries'},
+  {kor:'일본 – 일본 사람',rom:'ilbon – ilbon saram',eng:'Japan – Japanese',cat:'Countries'},
+  {kor:'미국 – 미국 사람',rom:'miguk – miguk saram',eng:'America – American',cat:'Countries'},
+  {kor:'독일 – 독일 사람',rom:'dogil – dogil saram',eng:'Germany – German',cat:'Countries'},
+  {kor:'호주 – 호주 사람',rom:'hoju – hoju saram',eng:'Australia – Australian',cat:'Countries'},
+  {kor:'인도 – 인도 사람',rom:'indo – indo saram',eng:'India – Indian',cat:'Countries'},
+  {kor:'파키스탄 – 파키스탄 사람',rom:'pakiseutan – pakiseutan saram',eng:'Pakistan – Pakistani',cat:'Countries'},
+  {kor:'러시아 – 러시아 사람',rom:'reosia – reosia saram',eng:'Russia – Russian',cat:'Countries'},
+  {kor:'캐나다 – 캐나다 사람',rom:'kaenada – kaenada saram',eng:'Canada – Canadian',cat:'Countries'},
+  {kor:'안녕하세요',rom:'annyeonghaseyo',eng:'hello',cat:'Expressions'},
+  {kor:'(만나서) 반가워요',rom:'(mannaseo) bangawoyo',eng:'nice to meet you (informal)',cat:'Expressions'},
+  {kor:'(만나서) 반갑습니다',rom:'(mannaseo) bangapseumnida',eng:'nice to meet you (formal)',cat:'Expressions'},
+  {kor:'안녕히 가세요',rom:'annyeonghi gaseyo',eng:'goodbye (to someone leaving)',cat:'Expressions'},
+  {kor:'안녕히 계세요',rom:'annyeonghi gyeseyo',eng:'goodbye (to someone staying)',cat:'Expressions'},
+  {kor:'네',rom:'ne',eng:'yes',cat:'Expressions'},
+  {kor:'아니요',rom:'aniyo',eng:'no',cat:'Expressions'},
+  {kor:'뭐?',rom:'mwo',eng:'what?',cat:'Expressions'},
+  {kor:'이거',rom:'igeo',eng:'this',cat:'Expressions'},
+  {kor:'저는 ...입니다',rom:'jeoneun ... imnida',eng:'I am ...',cat:'Expressions'},
+  {kor:'선생님',rom:'seonsaengnim',eng:'teacher',cat:'Expressions'},
+  {kor:'여러분',rom:'yeoreobun',eng:'everyone',cat:'Expressions'},
+  {kor:'씨',rom:'ssi',eng:'Mr. / Mrs. / Miss',cat:'Expressions'},
+  {kor:'저',rom:'jeo',eng:'I (humble form)',cat:'Expressions'},
+  {kor:'한국어',rom:'hangugeo',eng:'Korean',cat:'Expressions'},
+  {kor:'무엇',rom:'mueot',eng:'What',cat:'Expressions'},
+  {kor:'한국어로',rom:'hangugeoro',eng:'In korean',cat:'Expressions'},
+  {kor:'여기 있어요',rom:'yeogi isseoyo',eng:'Here you are',cat:'Expressions'},
+  {kor:'주세요',rom:'juseyo',eng:'Please',cat:'Expressions'},
+  {kor:'들어오세요',rom:'deureo oseyo',eng:'Come in',cat:'Expressions'},
+  {kor:'가방',rom:'gabang',eng:'bag',cat:'Objects'},
+  {kor:'공책',rom:'gongchaek',eng:'notebook',cat:'Objects'},
+  {kor:'볼펜',rom:'bolpen',eng:'ballpoint pen',cat:'Objects'},
+  {kor:'연필',rom:'yeonpil',eng:'pencil',cat:'Objects'},
+  {kor:'의자',rom:'uija',eng:'chair',cat:'Objects'},
+  {kor:'지우개',rom:'jiugae',eng:'eraser',cat:'Objects'},
+  {kor:'책',rom:'chaek',eng:'book',cat:'Objects'},
+  {kor:'책상',rom:'chaeksang',eng:'desk',cat:'Objects'},
+  {kor:'모자',rom:'moja',eng:'hat',cat:'Objects'},
+  {kor:'사전',rom:'sajeon',eng:'dictionary',cat:'Objects'},
+  {kor:'시계',rom:'sigye',eng:'watch / clock',cat:'Objects'},
+  {kor:'신문',rom:'sinmun',eng:'newspaper',cat:'Objects'},
+  {kor:'안경',rom:'angyeong',eng:'glasses',cat:'Objects'},
+  {kor:'우산',rom:'usan',eng:'umbrella',cat:'Objects'},
+  {kor:'카메라',rom:'kamera',eng:'camera',cat:'Objects'},
+  {kor:'휴대폰',rom:'hyudaepon',eng:'mobile phone',cat:'Objects'},
+  {kor:'자동차',rom:'jadongcha',eng:'Car',cat:'Objects'},
+  {kor:'창문',rom:'changmun',eng:'Window',cat:'Objects'},
+  {kor:'지도',rom:'jido',eng:'Map',cat:'Objects'},
+  {kor:'전자사전',rom:'jeonja sajeon',eng:'Electronic dictionary',cat:'Objects'},
+  {kor:'자',rom:'ja',eng:'Ruler',cat:'Objects'},
+  {kor:'필통',rom:'piltong',eng:'Pencil case',cat:'Objects'},
+  {kor:'잡지',rom:'japji',eng:'Magazine',cat:'Objects'},
+  {kor:'지갑',rom:'jigap',eng:'Wallet',cat:'Objects'},
+  {kor:'커피',rom:'keopi',eng:'coffee',cat:'Objects'},
+  {kor:'콜라',rom:'kolla',eng:'Cola',cat:'Objects'},
+  {kor:'주스',rom:'juseu',eng:'Juice',cat:'Objects'},
+  {kor:'교통카드',rom:'gyotongkadeu',eng:'Transportation card',cat:'Objects'},
+  {kor:'휴지',rom:'hyuji',eng:'Tissue',cat:'Objects'},
+  {kor:'물',rom:'mul',eng:'Water',cat:'Objects'},
+  {kor:'사과',rom:'sagwa',eng:'Apple',cat:'Objects'},
+  {kor:'오렌지',rom:'orenji',eng:'Orange',cat:'Objects'},
+  {kor:'영화',rom:'yeonghwa',eng:'Movie',cat:'Objects'},
+  {kor:'컴퓨터',rom:'keompyuteo',eng:'Computer',cat:'Objects'},
+  {kor:'우유',rom:'uyu',eng:'Milk',cat:'Objects'},
+  {kor:'바나나',rom:'banana',eng:'Banana',cat:'Objects'},
+  {kor:'딸기',rom:'ttalgi',eng:'Strawberry',cat:'Objects'},
+  {kor:'텔레비전',rom:'telebijeon',eng:'Television',cat:'Objects'},
+  {kor:'침대',rom:'chimdae',eng:'Bed',cat:'Objects'},
+  {kor:'냉장고',rom:'naengjanggo',eng:'Refrigerator',cat:'Objects'},
+  {kor:'에어컨',rom:'e-eokeon',eng:'Air conditioner',cat:'Objects'},
+  {kor:'가수',rom:'gasu',eng:'singer',cat:'Occupations'},
+  {kor:'군인',rom:'gunin',eng:'military personnel',cat:'Occupations'},
+  {kor:'기자',rom:'gija',eng:'reporter',cat:'Occupations'},
+  {kor:'의사',rom:'uisa',eng:'doctor',cat:'Occupations'},
+  {kor:'요리사',rom:'yorisa',eng:'cook / chef',cat:'Occupations'},
+  {kor:'회사원',rom:'hoesawon',eng:'company employee',cat:'Occupations'},
+  {kor:'주부',rom:'jubu',eng:'housewife',cat:'Occupations'},
+  {kor:'학생',rom:'haksaeng',eng:'student',cat:'Occupations'},
+  {kor:'남자친구',rom:'namjachingu',eng:'Boyfriend',cat:'People'},
+  {kor:'친구',rom:'chingu',eng:'Friend',cat:'People'},
+  {kor:'여자친구',rom:'yeojachingu',eng:'Girlfriend',cat:'People'},
+  {kor:'내',rom:'nae',eng:'my',cat:'People'},
+  {kor:'룸메이트',rom:'rummeiteu',eng:'Roommate',cat:'People'},
+  {kor:'우리',rom:'uri',eng:'We',cat:'People'},
+  {kor:'공원',rom:'gongwon',eng:'park',cat:'Places'},
+  {kor:'극장',rom:'geukjang',eng:'theater',cat:'Places'},
+  {kor:'도서관',rom:'doseogwan',eng:'library',cat:'Places'},
+  {kor:'백화점',rom:'baekhwajeom',eng:'department store',cat:'Places'},
+  {kor:'시장',rom:'sijang',eng:'market',cat:'Places'},
+  {kor:'식당',rom:'sikdang',eng:'restaurant',cat:'Places'},
+  {kor:'집',rom:'jip',eng:'house',cat:'Places'},
+  {kor:'커피숍',rom:'keopisyop',eng:'coffee shop',cat:'Places'},
+  {kor:'학교',rom:'hakgyo',eng:'school',cat:'Places'},
+  {kor:'회사',rom:'hoesa',eng:'company',cat:'Places'},
+  {kor:'서울대학교',rom:'seoul daehakgyo',eng:'Seoul national university',cat:'Places'},
+  {kor:'방',rom:'bang',eng:'Room',cat:'Places'},
+  {kor:'공부하다',rom:'gongbuhada',eng:'to study',cat:'Verbs & Actions'},
+  {kor:'밥을 먹다',rom:'babeul meokda',eng:'to have a meal',cat:'Verbs & Actions'},
+  {kor:'숙제를 하다',rom:'sukjereul hada',eng:'to do homework',cat:'Verbs & Actions'},
+  {kor:'영화를 보다',rom:'yeonghwareul boda',eng:'to watch a movie',cat:'Verbs & Actions'},
+  {kor:'옷을 사다',rom:'oseul sada',eng:'to buy clothes',cat:'Verbs & Actions'},
+  {kor:'운동하다',rom:'undonghada',eng:'to exercise',cat:'Verbs & Actions'},
+  {kor:'일하다',rom:'ilhada',eng:'to work',cat:'Verbs & Actions'},
+  {kor:'자다',rom:'jada',eng:'to sleep',cat:'Verbs & Actions'},
+  {kor:'책을 읽다',rom:'chaegeul ikda',eng:'to read a book',cat:'Verbs & Actions'},
+  {kor:'친구를 만나다',rom:'chingureul mannada',eng:'to meet a friend',cat:'Verbs & Actions'},
+  {kor:'커피를 마시다',rom:'keopireul masida',eng:'to drink coffee',cat:'Verbs & Actions'},
+  {kor:'태권도를 배우다',rom:'taegwondoreul baeuda',eng:'to learn Taekwondo',cat:'Verbs & Actions'},
+  {kor:'지금',rom:'jigeum',eng:'Now',cat:'Expressions'},
+  {kor:'하다',rom:'hada',eng:'to do',cat:'Verbs & Actions'},
+  {kor:'쉬다',rom:'swida',eng:'To take a rest',cat:'Verbs & Actions'},
+  {kor:'피자',rom:'pija',eng:'Pizza',cat:'Food'},
+  {kor:'보다',rom:'boda',eng:'To see / watch',cat:'Verbs & Actions'},
+  {kor:'사다',rom:'sada',eng:'to buy',cat:'Verbs & Actions'},
+  {kor:'먹다',rom:'meokda',eng:'To eat',cat:'Verbs & Actions'},
+  {kor:'마시다',rom:'masida',eng:'to drink',cat:'Verbs & Actions'},
+  {kor:'읽다',rom:'ikda',eng:'to read',cat:'Verbs & Actions'},
+  {kor:'배우다',rom:'baeuda',eng:'to learn',cat:'Verbs & Actions'},
+  {kor:'일본어',rom:'ilboneo',eng:'Japanese',cat:'Expressions'},
+  {kor:'아르바이트하다',rom:'areubaiteuhada',eng:'To work part time',cat:'Verbs & Actions'},
+  {kor:'요리',rom:'yori',eng:'Cooking',cat:'Food'},
+  {kor:'만나다',rom:'mannada',eng:'to meet',cat:'Verbs & Actions'},
+  {kor:'오늘',rom:'oneul',eng:'Today',cat:'Expressions'},
+  {kor:'그리고',rom:'geurigo',eng:'And',cat:'Expressions'},
+  {kor:'어디',rom:'eodi',eng:'Where',cat:'Expressions'},
+  {kor:'고기',rom:'gogi',eng:'Meat',cat:'Food'},
+  {kor:'프랑스어',rom:'peurangseueo',eng:'French',cat:'Expressions'},
+  {kor:'드라마',rom:'deurama',eng:'TV drama',cat:'Media'},
+  {kor:'스포츠 센터',rom:'seupocheu senteo',eng:'Sports centre',cat:'Places'},
+  {kor:'차',rom:'cha',eng:'tea',cat:'Food & Drink'},
+  {kor:'가르치다',rom:'gareuchida',eng:'To teach',cat:'Education'},
+  {kor:'어학원',rom:'eohagwon',eng:'Language education institute',cat:'Education'},
+  {kor:'불고기',rom:'bulgogi',eng:'Bulgogi',cat:'Food'},
+  {kor:'노래방',rom:'noraebang',eng:'Korean singing room',cat:'Culture'},
+  {kor:'숙제하다',rom:'sukjehada',eng:'Do homework',cat:'Verbs & Actions'},
+  {kor:'영화 보다',rom:'yeonghwa boda',eng:'Watch a Movie',cat:'Verbs & Actions'},
+  {kor:'친구 만나다',rom:'chingu mannada',eng:'Meet a friend',cat:'Verbs & Actions'},
+  {kor:'태권도 배우다',rom:'taegwondo baeuda',eng:'Learn Taekwondo',cat:'Verbs & Actions'},
+  {kor:'밥 먹다',rom:'bap meokda',eng:'Eat rice',cat:'Verbs & Actions'},
+  {kor:'커피 마시다',rom:'keopi masida',eng:'Drink coffee',cat:'Verbs & Actions'},
+  {kor:'책 읽다',rom:'chaek ikda',eng:'Read a book',cat:'Verbs & Actions'},
+  {kor:'카페',rom:'kape',eng:'Coffee shop',cat:'Places'},
+  {kor:'가게',rom:'gage',eng:'Store',cat:'Places'},
+  {kor:'공항',rom:'gonghang',eng:'Airport',cat:'Places'},
+  {kor:'대사관',rom:'daesagwan',eng:'Embassy',cat:'Places'},
+  {kor:'미용실',rom:'miyongsil',eng:'Hair salon',cat:'Places'},
+  {kor:'병원',rom:'byeongwon',eng:'Hospital',cat:'Places'},
+  {kor:'약국',rom:'yakguk',eng:'Pharmacy',cat:'Places'},
+  {kor:'우체국',rom:'ucheguk',eng:'Post office',cat:'Places'},
+  {kor:'은행',rom:'eunhaeng',eng:'Bank',cat:'Places'},
+  {kor:'뒤',rom:'dwi',eng:'Back',cat:'Expressions'},
+  {kor:'밑',rom:'mit',eng:'Bottom',cat:'Expressions'},
+  {kor:'아래',rom:'arae',eng:'Under',cat:'Expressions'},
+  {kor:'안',rom:'an',eng:'Inside',cat:'Expressions'},
+  {kor:'앞',rom:'ap',eng:'Front',cat:'Expressions'},
+  {kor:'옆',rom:'yeop',eng:'Side',cat:'Expressions'},
+  {kor:'위',rom:'wi',eng:'Top',cat:'Expressions'},
+  {kor:'인사동',rom:'insadong',eng:'Insadong',cat:'Places'},
+  {kor:'서울타워',rom:'seoultawo',eng:'Seoul Tower (N Seoul Tower)',cat:'Places'},
+  {kor:'명동',rom:'myeongdong',eng:'Myeong-dong',cat:'Places'},
+  {kor:'청계천',rom:'cheonggyecheon',eng:'Cheonggyecheon Stream',cat:'Places'},
+  {kor:'대학로',rom:'daehangno',eng:'Daehangno',cat:'Places'},
+  {kor:'남산',rom:'namsan',eng:'Namsan',cat:'Places'},
+  {kor:'교실',rom:'gyosil',eng:'Classroom',cat:'Education'},
+  {kor:'찻집',rom:'chatjip',eng:'Teahouse',cat:'Places'},
+  {kor:'서울',rom:'seoul',eng:'Seoul',cat:'Places'},
+  {kor:'시내',rom:'sinae',eng:'Downtown',cat:'Places'},
+  {kor:'구경하다',rom:'gugyeonghada',eng:'To sightsee',cat:'Verbs & Actions'},
+  {kor:'쇼핑하다',rom:'syopinghada',eng:'To shop',cat:'Verbs & Actions'},
+  {kor:'연극',rom:'yeongeuk',eng:'Theatre play',cat:'Culture'},
+  {kor:'알다',rom:'alda',eng:'To know',cat:'Verbs & Actions'},
+  {kor:'어머니',rom:'eomeoni',eng:'Mother',cat:'People'},
+  {kor:'아버지',rom:'abeoji',eng:'Father',cat:'People'},
+  {kor:'잘 지내다',rom:'jal jinaeda',eng:'To be doing well',cat:'Verbs & Actions'},
+  {kor:'화장실',rom:'hwajangsil',eng:'Restroom',cat:'Places'},
+  {kor:'음식',rom:'eumsik',eng:'Food',cat:'Food'},
+  {kor:'기념품',rom:'ginyeompum',eng:'Souvenir',cat:'Objects'},
+  {kor:'그림',rom:'geurim',eng:'Picture / painting',cat:'Objects'},
+  {kor:'기숙사',rom:'',eng:'Dormitory',cat:'Places'},
+  {kor:'사진',rom:'',eng:'Photo',cat:'Expressions'},
+  {kor:'매일',rom:'',eng:'Every day',cat:'Expressions'},
+  {kor:'그',rom:'',eng:'That',cat:'Expressions'},
+  {kor:'반',rom:'',eng:'Class',cat:'Expressions'},
+  {kor:'사랑하다',rom:'',eng:'To love',cat:'Verbs & Actions'},
+  {kor:'서점',rom:'',eng:'Bookstore',cat:'Places'},
+  {kor:'빵집',rom:'',eng:'Bakery',cat:'Places'},
+  {kor:'일',rom:'',eng:'One',cat:'Numbers (Native Korean)'},
+  {kor:'이',rom:'',eng:'Two',cat:'Numbers (Sino-Korean)'},
+  {kor:'삼',rom:'',eng:'Three',cat:'Numbers (Sino-Korean)'},
+  {kor:'사',rom:'',eng:'Four',cat:'Numbers (Sino-Korean)'},
+  {kor:'오',rom:'',eng:'Five',cat:'Numbers (Sino-Korean)'},
+  {kor:'육',rom:'',eng:'Six',cat:'Numbers (Sino-Korean)'},
+  {kor:'칠',rom:'',eng:'Seven',cat:'Numbers (Sino-Korean)'},
+  {kor:'팔',rom:'',eng:'Eight',cat:'Numbers (Sino-Korean)'},
+  {kor:'구',rom:'',eng:'Nine',cat:'Numbers (Sino-Korean)'},
+  {kor:'십',rom:'',eng:'Ten',cat:'Numbers (Sino-Korean)'},
+  {kor:'월요일',rom:'',eng:'Monday',cat:'Days & Time'},
+  {kor:'화요일',rom:'',eng:'Tuesday',cat:'Days & Time'},
+  {kor:'수요일',rom:'',eng:'Wednesday',cat:'Days & Time'},
+  {kor:'목요일',rom:'',eng:'Thursday',cat:'Days & Time'},
+  {kor:'금요일',rom:'',eng:'Friday',cat:'Days & Time'},
+  {kor:'토요일',rom:'',eng:'Saturday',cat:'Days & Time'},
+  {kor:'일요일',rom:'',eng:'Sunday',cat:'Days & Time'},
+  {kor:'주말',rom:'',eng:'Weekend',cat:'Days & Time'},
+  {kor:'며칠',rom:'',eng:'What date',cat:'Days & Time'},
+  {kor:'시험',rom:'',eng:'Test',cat:'Days & Time'},
+  {kor:'언제',rom:'',eng:'When',cat:'Days & Time'},
+  {kor:'무슨',rom:'',eng:'What',cat:'Expressions'},
+  {kor:'생일',rom:'',eng:'Birthday',cat:'Days & Time'},
+  {kor:'하고',rom:'',eng:'With',cat:'Days & Time'},
+  {kor:'크리스마스',rom:'',eng:'Christmas',cat:'Days & Time'},
+  {kor:'파티',rom:'',eng:'Party',cat:'Days & Time'},
+  {kor:'시간',rom:'',eng:'Time',cat:'Days & Time'},
+  {kor:'미안하다',rom:'',eng:'To be sorry',cat:'Verbs & Actions'},
+  {kor:'약속',rom:'',eng:'Appointment',cat:'Days & Time'},
+  {kor:'같이',rom:'',eng:'Together',cat:'Days & Time'},
+  {kor:'어제',rom:'',eng:'Yesterday',cat:'Days & Time'},
+  {kor:'코엑스몰',rom:'',eng:'A shopping mall in Seoul',cat:'Shopping & Dining'},
+  {kor:'카드',rom:'',eng:'Card',cat:'Expressions'},
+  {kor:'선물',rom:'',eng:'Gift',cat:'Expressions'},
+  {kor:'세수하다',rom:'',eng:'To wash one’s face',cat:'Verbs & Actions'},
+  {kor:'이를 닦다',rom:'',eng:'To brush one’s teeth',cat:'Verbs & Actions'},
+  {kor:'거기',rom:'',eng:'There',cat:'Expressions'},
+  {kor:'산책하다',rom:'',eng:'To stroll',cat:'Verbs & Actions'},
+  {kor:'사진을 찍다',rom:'',eng:'To take a photo',cat:'Verbs & Actions'},
+  {kor:'누구',rom:'',eng:'Who',cat:'Expressions'},
+  {kor:'혼자',rom:'',eng:'Alone',cat:'Expressions'},
+  {kor:'끝나다',rom:'',eng:'To be finished',cat:'Verbs & Actions'},
+  {kor:'그래서',rom:'',eng:'So / therefore',cat:'Expressions'},
+  {kor:'내일',rom:'',eng:'Tomorrow',cat:'Days & Time'},
+  {kor:'스케줄',rom:'',eng:'Schedule',cat:'Days & Time'},
+  {kor:'지난주',rom:'',eng:'Last week',cat:'Days & Time'},
+  {kor:'양력',rom:'',eng:'Solar calendar',cat:'Days & Time'},
+  {kor:'음력',rom:'',eng:'Lunar calendar',cat:'Days & Time'},
+  {kor:'설날',rom:'',eng:'New year’s day',cat:'Korean Holidays'},
+  {kor:'세배를 하다',rom:'',eng:'To bow on new year’s day',cat:'Korean Holidays'},
+  {kor:'떡국',rom:'',eng:'Rice-cake soup',cat:'Korean Holidays'},
+  {kor:'추석',rom:'',eng:'Korean thanksgiving day',cat:'Korean Holidays'},
+  {kor:'차례를 지내다',rom:'',eng:'To perform ancestral rites',cat:'Korean Holidays'},
+  {kor:'송편',rom:'',eng:'Half moon shaped rice cake',cat:'Korean Holidays'},
+  {kor:'갈비탕',rom:'',eng:'beef-rib soup',cat:'Korean Holidays'},
+  {kor:'김밥',rom:'',eng:'seaweed-wrapped rice roll',cat:'Korean Holidays'},
+  {kor:'김치',rom:'',eng:'kimchi',cat:'Food & Drink'},
+  {kor:'김치찌개',rom:'',eng:'kimchi stew',cat:'Food & Drink'},
+  {kor:'냉면',rom:'',eng:'cold noodles',cat:'Food & Drink'},
+  {kor:'라면',rom:'',eng:'ramen / instant noodles',cat:'Food & Drink'},
+  {kor:'비빔밥',rom:'',eng:'Bibimbap',cat:'Food & Drink'},
+  {kor:'샌드위치',rom:'',eng:'sandwich',cat:'Food & Drink'},
+  {kor:'스파게티',rom:'',eng:'spaghetti',cat:'Food & Drink'},
+  {kor:'햄버거',rom:'',eng:'hamburger',cat:'Food & Drink'},
+  {kor:'귤',rom:'',eng:'mandarin orange',cat:'Food & Drink'},
+  {kor:'수박',rom:'',eng:'watermelon',cat:'Food & Drink'},
+  {kor:'하나',rom:'',eng:'One',cat:'Numbers (Native Korean)'},
+  {kor:'둘',rom:'',eng:'Two',cat:'Numbers (Native Korean)'},
+  {kor:'셋',rom:'',eng:'Three',cat:'Numbers (Native Korean)'},
+  {kor:'넷',rom:'',eng:'four',cat:'Numbers (Native Korean)'},
+  {kor:'다섯',rom:'',eng:'five',cat:'Numbers (Native Korean)'},
+  {kor:'여섯',rom:'',eng:'Six',cat:'Numbers (Native Korean)'},
+  {kor:'일곱',rom:'',eng:'Seven',cat:'Numbers (Native Korean)'},
+  {kor:'여덟',rom:'',eng:'Eight',cat:'Numbers (Native Korean)'},
+  {kor:'아홉',rom:'',eng:'Nine',cat:'Numbers (Native Korean)'},
+  {kor:'열',rom:'',eng:'Ten',cat:'Numbers (Native Korean)'},
+  {kor:'얼마',rom:'',eng:'How much',cat:'Money'},
+  {kor:'십 원',rom:'',eng:'10 won',cat:'Money'},
+  {kor:'오십 원',rom:'',eng:'50 won',cat:'Money'},
+  {kor:'백 원',rom:'',eng:'100 won',cat:'Money'},
+  {kor:'오백 원',rom:'',eng:'500 won',cat:'Money'},
+  {kor:'천 원',rom:'',eng:'1000 won',cat:'Money'},
+  {kor:'오천 원',rom:'',eng:'5000 won',cat:'Money'},
+  {kor:'만 원',rom:'',eng:'10,000 won',cat:'Money'},
+  {kor:'오만 원',rom:'',eng:'50,000 won',cat:'Money'},
+  {kor:'앉다',rom:'',eng:'To sit down',cat:'Verbs & Actions'},
+  {kor:'주다',rom:'',eng:'To give',cat:'Verbs & Actions'},
+  {kor:'잠깐만',rom:'',eng:'For a moment',cat:'Shopping & Dining'},
+  {kor:'기다리다',rom:'',eng:'To wait',cat:'Verbs & Actions'},
+  {kor:'빵',rom:'',eng:'Bread',cat:'Food & Drink'},
+  {kor:'몇',rom:'',eng:'How many',cat:'Shopping & Dining'},
+  {kor:'아이스크림',rom:'',eng:'Ice cream',cat:'Food & Drink'},
+  {kor:'메뉴',rom:'',eng:'Menu',cat:'Shopping & Dining'},
+  {kor:'좋아하다',rom:'',eng:'To like',cat:'Verbs & Actions'},
+  {kor:'우동',rom:'',eng:'Udon',cat:'Food & Drink'},
+  {kor:'맥주',rom:'',eng:'Beer',cat:'Food & Drink'},
+  {kor:'그래요?',rom:'',eng:'Really?',cat:'Shopping & Dining'},
+  {kor:'여기요',rom:'',eng:'Excuse me (when calling attention)',cat:'Shopping & Dining'},
+  {kor:'맛있다',rom:'',eng:'To be delicious',cat:'Verbs & Actions'},
+  {kor:'좋다',rom:'',eng:'To be good',cat:'Verbs & Actions'},
+  {kor:'싸다',rom:'',eng:'To be cheap',cat:'Verbs & Actions'},
+  {kor:'길',rom:'',eng:'Road',cat:'Shopping & Dining'},
+  {kor:'복잡하다',rom:'',eng:'To be crowded',cat:'Verbs & Actions'},
+  {kor:'노래',rom:'',eng:'song',cat:'Expressions'},
+  {kor:'아리랑',rom:'',eng:'Korean folksong',cat:'Expressions'},
+  {kor:'바지',rom:'',eng:'Pants',cat:'Expressions'},
+  {kor:'운동화',rom:'',eng:'Sneakers',cat:'Expressions'},
+  {kor:'아저씨',rom:'',eng:'Middle-aged man',cat:'Expressions'},
+  {kor:'에',rom:'',eng:'Per',cat:'Expressions'},
+  {kor:'모두',rom:'',eng:'All',cat:'Expressions'},
+  {kor:'또',rom:'',eng:'Again',cat:'Expressions'},
+  {kor:'배',rom:'',eng:'Pear',cat:'Food & Drink'},
+  {kor:'키위',rom:'',eng:'Kiwi',cat:'Food & Drink'},
+  {kor:'파인애플',rom:'',eng:'Pineapple',cat:'Food & Drink'},
+  {kor:'박스',rom:'',eng:'Box',cat:'Expressions'},
+  {kor:'멜론',rom:'',eng:'Melon',cat:'Food & Drink'},
+  {kor:'달걀',rom:'',eng:'Egg',cat:'Food & Drink'},
+  {kor:'과자',rom:'',eng:'Snack food',cat:'Food & Drink'},
+  {kor:'케이크',rom:'',eng:'Cake',cat:'Food & Drink'},
+  {kor:'아이스커피',rom:'',eng:'Iced coffee',cat:'Food & Drink'},
+  {kor:'에스프레소',rom:'',eng:'Espresso',cat:'Food & Drink'},
+  {kor:'돈가스',rom:'',eng:'Pork cutlet',cat:'Food & Drink'},
+  {kor:'점심',rom:'',eng:'Lunch',cat:'Expressions'},
+  {kor:'급',rom:'',eng:'Level',cat:'Expressions'},
+  {kor:'물건',rom:'',eng:'Thing',cat:'Expressions'},
+  {kor:'팔다',rom:'',eng:'To sell',cat:'Verbs & Actions'},
+  {kor:'인치',rom:'',eng:'Inch',cat:'Expressions'},
+  {kor:'아주',rom:'',eng:'Very',cat:'Expressions'},
+  {kor:'리모컨',rom:'',eng:'Remote control',cat:'Expressions'},
+  {kor:'깨끗하다',rom:'',eng:'To be clean',cat:'Verbs & Actions'},
+  {kor:'많이',rom:'',eng:'A lot',cat:'Expressions'},
+  {kor:'권',rom:'',eng:'Unit noun for books',cat:'Expressions'},
+  {kor:'전화하다',rom:'',eng:'To call',cat:'Verbs & Actions'},
+  {kor:'비싸다',rom:'',eng:'To be expensive',cat:'Verbs & Actions'},
+  {kor:'깎아 주다',rom:'',eng:'To give discounts',cat:'Verbs & Actions'},
+  {kor:'백김치',rom:'',eng:'White kimchi',cat:'Food & Drink'},
+  {kor:'깍두기',rom:'',eng:'Sliced radish kimchi',cat:'Food & Drink'},
+  {kor:'오이김치',rom:'',eng:'Cucumber kimchi',cat:'Food & Drink'},
+  {kor:'물김치',rom:'',eng:'Water kimchi',cat:'Food & Drink'},
+  {kor:'이런',rom:'',eng:'Such / like this',cat:'Expressions'},
+  {kor:'김치볶음밥',rom:'',eng:'Kimchi fried rice',cat:'Food & Drink'},
+  {kor:'김치전',rom:'',eng:'Kimchi pancake',cat:'Food & Drink'},
+];
+
+// ── State ──────────────────────────────────────────
+let tab = 'flash', cat = 'All', dir = 'ke';
+let deck = [], idx = 0, flipped = false;
+let scores = {good:0, hard:0, wrong:0};
+let ratings = {}, quizLocked = false;
+
+// ── Timer ───────────────────────────────────────────
+(function(){
+  var s = Date.now();
+  setInterval(function(){
+    var t = Math.floor((Date.now()-s)/1000);
+    document.getElementById('timer').textContent =
+      ('0'+Math.floor(t/60)).slice(-2)+':'+('0'+(t%60)).slice(-2);
+  }, 1000);
+})();
+
+// ── Helpers ─────────────────────────────────────────
+function $(id){ return document.getElementById(id); }
+function shuffle(a){ var b=[].concat(a); for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;} return b; }
+
+function filtered(){
+  return cat==='All' ? vocab : vocab.filter(function(v){return v.cat===cat;});
+}
+
+function buildDeck(){
+  var w = filtered();
+  var wrong = shuffle(w.filter(function(v){return ratings[v.kor]==='wrong';}));
+  var hard  = shuffle(w.filter(function(v){return ratings[v.kor]==='hard';}));
+  var unseen= shuffle(w.filter(function(v){return !ratings[v.kor];}));
+  var good  = shuffle(w.filter(function(v){return ratings[v.kor]==='good';}));
+  deck = wrong.concat(hard).concat(unseen).concat(good);
+  idx = 0;
+}
+
+function updateStats(){
+  $('sTotal').textContent  = filtered().length;
+  $('sGood').textContent   = scores.good;
+  $('sHard').textContent   = scores.hard;
+  $('sWrong').textContent  = scores.wrong;
+  var pct = deck.length ? Math.round(idx/deck.length*100) : 0;
+  $('progressFill').style.width = pct+'%';
+  $('progressLabel').textContent = idx+' / '+deck.length;
+}
+
+// ── Categories ──────────────────────────────────────
+function buildCats(){
+  var cats = ['All'];
+  var seen = {};
+  vocab.forEach(function(v){ if(!seen[v.cat]){ seen[v.cat]=1; cats.push(v.cat); } });
+  cats.sort(function(a,b){ return a==='All'?-1:b==='All'?1:a.localeCompare(b); });
+  var row = $('catRow');
+  row.innerHTML = '';
+  cats.forEach(function(c){
+    var btn = document.createElement('button');
+    btn.textContent = c;
+    if(c===cat) btn.className='active';
+    btn.onclick = function(){
+      cat = c;
+      scores = {good:0,hard:0,wrong:0};
+      buildCats();
+      reset();
+    };
+    row.appendChild(btn);
+  });
+}
+
+// ── Tab switching ────────────────────────────────────
+function switchTab(t){
+  tab = t;
+  ['flash','quiz','browse'].forEach(function(x){
+    $(x+'Panel').classList.toggle('hidden', x!==t);
+    $('tab'+x.charAt(0).toUpperCase()+x.slice(1)).classList.toggle('active', x===t);
+  });
+  var hide = t==='browse';
+  $('dirRow').classList.toggle('hidden', hide);
+  $('progressRow').classList.toggle('hidden', hide);
+  scores = {good:0,hard:0,wrong:0};
+  reset();
+}
+
+function setDir(d){
+  dir = d;
+  $('dirKE').classList.toggle('active', d==='ke');
+  $('dirEK').classList.toggle('active', d==='ek');
+  scores = {good:0,hard:0,wrong:0};
+  reset();
+}
+
+function reset(){
+  buildDeck();
+  $('donePanel').classList.remove('show');
+  if(tab==='flash') renderFlash();
+  else if(tab==='quiz') renderQuiz();
+  else renderBrowse();
+  updateStats();
+}
+
+// ── FLASHCARD ────────────────────────────────────────
+function renderFlash(){
+  flipped = false;
+  $('rateRow').classList.add('hidden');
+  $('rateHint').textContent = '';
+
+  if(idx >= deck.length){
+    $('flashPanel').style.display = 'none';
+    showDone(); return;
+  }
+  $('flashPanel').style.display = 'block';
+  $('donePanel').classList.remove('show');
+
+  var w = deck[idx];
+  if(dir==='ke'){
+    $('cardLabel').textContent = 'Korean';
+    $('cardLabel').className = 'card-label';
+    $('cardMain').className = 'card-kor';
+    $('cardMain').textContent = w.kor;
+    $('cardSub').textContent = w.rom;
+  } else {
+    $('cardLabel').textContent = 'English';
+    $('cardLabel').className = 'card-label';
+    $('cardMain').className = 'card-eng';
+    $('cardMain').textContent = w.eng;
+    $('cardSub').textContent = '';
+  }
+  $('cardHint').textContent = 'tap to reveal';
+  updateStats();
+}
+
+function flipCard(){
+  if(idx >= deck.length || flipped) return;
+  flipped = true;
+  var w = deck[idx];
+  if(dir==='ke'){
+    $('cardLabel').textContent = w.cat;
+    $('cardLabel').className = 'card-label cat';
+    $('cardMain').className = 'card-eng';
+    $('cardMain').textContent = w.eng;
+    $('cardSub').textContent = '';
+  } else {
+    $('cardLabel').textContent = w.cat;
+    $('cardLabel').className = 'card-label cat';
+    $('cardMain').className = 'card-kor';
+    $('cardMain').textContent = w.kor;
+    $('cardSub').textContent = w.rom;
+  }
+  $('cardHint').textContent = '';
+  $('rateRow').classList.remove('hidden');
+  $('rateHint').textContent = 'How did you do?';
+}
+
+function rate(r){
+  if(!flipped || idx >= deck.length) return;
+  ratings[deck[idx].kor] = r;
+  scores[r]++;
+  idx++;
+  updateStats();
+  setTimeout(renderFlash, 80);
+}
+
+// ── QUIZ ─────────────────────────────────────────────
+function renderQuiz(){
+  quizLocked = false;
+  $('quizFb').textContent = '';
+  $('quizFb').className = 'quiz-fb';
+
+  if(idx >= deck.length){
+    $('quizPanel').classList.add('hidden');
+    showDone(); return;
+  }
+
+  var w = deck[idx];
+  var all = filtered();
+  var wrongs = shuffle(all.filter(function(x){return x.kor!==w.kor;})).slice(0,3);
+  var opts = shuffle([w].concat(wrongs));
+
+  if(dir==='ke'){
+    $('quizPrompt').textContent = 'What does this mean in English?';
+    $('quizWord').className = 'card-kor';
+    $('quizWord').textContent = w.kor;
+    $('quizRom').textContent = w.rom;
+  } else {
+    $('quizPrompt').textContent = 'Which Korean word means…';
+    $('quizWord').className = 'card-eng';
+    $('quizWord').textContent = w.eng;
+    $('quizRom').textContent = '';
+  }
+
+  var el = $('quizOpts');
+  el.innerHTML = '';
+  opts.forEach(function(opt){
+    var btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.textContent = dir==='ke' ? opt.eng : (opt.kor + (opt.rom ? ' ('+opt.rom+')' : ''));
+    btn.onclick = function(){ answerQuiz(btn, opt, w); };
+    el.appendChild(btn);
+  });
+  updateStats();
+}
+
+function answerQuiz(btn, chosen, correct){
+  if(quizLocked) return;
+  quizLocked = true;
+  document.querySelectorAll('.quiz-opt').forEach(function(b){ b.onclick=null; });
+
+  if(chosen.kor===correct.kor){
+    btn.className='quiz-opt correct';
+    scores.good++; ratings[correct.kor]='good';
+    $('quizFb').textContent='✓ Correct!';
+    $('quizFb').className='quiz-fb ok';
+  } else {
+    btn.className='quiz-opt wrong';
+    scores.wrong++; ratings[correct.kor]='wrong';
+    var correctLabel = dir==='ke' ? correct.eng : correct.kor;
+    document.querySelectorAll('.quiz-opt').forEach(function(b){
+      if(b.textContent.indexOf(correctLabel)===0) b.className='quiz-opt correct';
+    });
+    $('quizFb').textContent='✗ Answer: '+(dir==='ke' ? correct.eng : correct.kor);
+    $('quizFb').className='quiz-fb no';
+  }
+  idx++; updateStats();
+  setTimeout(renderQuiz, 1400);
+}
+
+// ── BROWSE ────────────────────────────────────────────
+function renderBrowse(){
+  var list = $('browseList');
+  list.innerHTML = '';
+  filtered().forEach(function(w){
+    var r = ratings[w.kor];
+    var dot = r==='good'?' 🟢':r==='hard'?' 🟡':r==='wrong'?' 🔴':'';
+    var d = document.createElement('div');
+    d.className = 'browse-card';
+    d.innerHTML = '<div class="browse-kor">'+w.kor+dot+'</div>'+
+      '<div class="browse-rom">'+w.rom+'</div>'+
+      '<div class="browse-eng">'+w.eng+'</div>'+
+      '<div class="browse-cat">'+w.cat+'</div>';
+    list.appendChild(d);
+  });
+}
+
+// ── DONE ─────────────────────────────────────────────
+function showDone(){
+  var total = scores.good+scores.hard+scores.wrong;
+  var pct = total ? Math.round(scores.good/total*100) : 0;
+  var msg = pct>=80?'🔥 Excellent!':pct>=60?'👍 Good work!':'💪 Keep going!';
+  $('doneStats').innerHTML = msg+'<br>Got it: <b>'+scores.good+'</b> &nbsp;|&nbsp; Hard: <b>'+scores.hard+'</b> &nbsp;|&nbsp; Again: <b>'+scores.wrong+'</b><br>Accuracy: <b>'+pct+'%</b>';
+  $('donePanel').classList.add('show');
+}
+
+function restart(){
+  scores={good:0,hard:0,wrong:0};
+  $('donePanel').classList.remove('show');
+  buildDeck();
+  if(tab==='flash'){ $('flashPanel').style.display='block'; renderFlash(); }
+  else if(tab==='quiz'){ $('quizPanel').classList.remove('hidden'); renderQuiz(); }
+  updateStats();
+}
+
+// ── INIT ─────────────────────────────────────────────
+buildCats();
+buildDeck();
+renderFlash();
+updateStats();
+</script>
+</body>
+</html>
