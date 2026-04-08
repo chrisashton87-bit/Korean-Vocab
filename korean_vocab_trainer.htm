@@ -1,3 +1,6 @@
+
+Copy
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,7 +17,7 @@ body {
   min-height: 100vh;
   padding-bottom: env(safe-area-inset-bottom);
 }
-
+ 
 /* NAV */
 .nav {
   background: #1a1a1a; border-bottom: 1px solid #333;
@@ -24,7 +27,7 @@ body {
 .nav-title { font-size: 1.1rem; font-weight: 700; color: #f0a87e; }
 .nav-timer { font-size: 0.8rem; color: #888; }
 .nav-timer b { color: #e8624a; }
-
+ 
 /* TABS */
 .tabs { display: flex; background: #1a1a1a; border-bottom: 1px solid #333; }
 .tabs button {
@@ -34,10 +37,10 @@ body {
   cursor: pointer; font-family: -apple-system, sans-serif;
 }
 .tabs button.active { color: #e8624a; border-bottom-color: #e8624a; }
-
+ 
 /* MAIN */
 .main { padding: 14px; max-width: 640px; margin: 0 auto; }
-
+ 
 /* FILTER SECTION */
 .filter-section { margin-bottom: 10px; }
 .filter-label {
@@ -60,7 +63,7 @@ body {
 .filter-scroll button.mod-btn.active {
   background: #4a90d9; border-color: #4a90d9;
 }
-
+ 
 /* PROGRESS */
 .progress-row {
   display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
@@ -73,7 +76,7 @@ body {
 }
 .progress-label { font-size: 0.72rem; color: #888; white-space: nowrap; }
 .word-count { font-size: 0.68rem; color: #555; text-align: right; margin-bottom: 8px; }
-
+ 
 /* STATS */
 .stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-bottom: 12px; }
 .stat {
@@ -82,7 +85,7 @@ body {
 }
 .stat-n { font-size: 1.4rem; font-weight: 700; }
 .stat-l { font-size: 0.6rem; color: #888; text-transform: uppercase; margin-top: 2px; }
-
+ 
 /* CARD */
 .card {
   background: #1a1a1a; border: 1px solid #333; border-radius: 16px;
@@ -104,7 +107,7 @@ body {
 .card-rom { font-size: 0.9rem; color: #f0a87e; }
 .card-hint { font-size: 0.62rem; color: #555; text-transform: uppercase; letter-spacing: 0.08em; }
 .card-mod { position: absolute; top: 14px; right: 14px; font-size: 0.6rem; color: #4a90d9; background: #1a2a3a; border: 1px solid #2a3a4a; padding: 2px 8px; border-radius: 8px; }
-
+ 
 /* RATE BUTTONS */
 .rate-hint { text-align: center; font-size: 0.7rem; color: #666; margin-bottom: 8px; min-height: 18px; }
 .rate-row { display: flex; gap: 10px; margin-bottom: 12px; }
@@ -118,7 +121,7 @@ body {
 .btn-again { background: rgba(220,60,60,0.1); border-color: rgba(220,60,60,0.5); color: #e05a5a; }
 .btn-hard  { background: rgba(240,168,126,0.1); border-color: rgba(240,168,126,0.5); color: #f0a87e; }
 .btn-good  { background: rgba(80,180,120,0.1); border-color: rgba(80,180,120,0.5); color: #5bbf8a; }
-
+ 
 /* DIR TOGGLE */
 .dir-row {
   display: flex; align-items: center; justify-content: flex-end;
@@ -130,7 +133,7 @@ body {
   cursor: pointer; font-family: -apple-system, sans-serif;
 }
 .dir-row button.active { background: #e8624a; border-color: #e8624a; color: white; }
-
+ 
 /* QUIZ */
 .quiz-q {
   background: #1a1a1a; border: 1px solid #333; border-radius: 16px;
@@ -150,7 +153,7 @@ body {
 .quiz-opt.wrong   { border-color: #e05a5a; background: rgba(220,60,60,0.12); color: #e05a5a; }
 .quiz-fb { text-align: center; font-size: 0.8rem; min-height: 22px; color: #888; }
 .quiz-fb.ok { color: #5bbf8a; } .quiz-fb.no { color: #e05a5a; }
-
+ 
 /* BROWSE */
 .browse-search {
   width: 100%; padding: 10px 14px; background: #1a1a1a;
@@ -175,7 +178,7 @@ body {
 .browse-meta { display: flex; justify-content: space-between; margin-top: 5px; }
 .browse-cat { font-size: 0.55rem; color: #555; text-transform: uppercase; }
 .browse-mod { font-size: 0.6rem; color: #4a90d9; }
-
+ 
 /* DONE */
 .done {
   background: #1a1a1a; border: 1px solid #333; border-radius: 16px;
@@ -189,9 +192,29 @@ body {
   border-radius: 10px; color: white; font-size: 0.85rem;
   font-weight: 600; cursor: pointer; font-family: -apple-system, sans-serif;
 }
-
+ 
+ 
+/* SPEAK BUTTON */
+.speak-btn {
+  background: none;
+  border: 1px solid #2a3a4a;
+  border-radius: 50%;
+  width: 44px; height: 44px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #4a90d9;
+  display: flex; align-items: center; justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+  flex-shrink: 0;
+}
+.speak-btn:active { background: #1a2a3a; }
+.speak-btn.speaking { color: #f0a87e; border-color: #f0a87e; animation: pulse 0.6s infinite alternate; }
+@keyframes pulse { from { opacity:1; } to { opacity:0.4; } }
+.card-bottom { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 4px; }
+.quiz-speak-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 6px; }
+ 
 .hidden { display: none !important; }
-
+ 
 @media (max-width: 400px) {
   .stats { grid-template-columns: repeat(2,1fr); }
   .quiz-opts { grid-template-columns: 1fr; }
@@ -200,45 +223,45 @@ body {
 </style>
 </head>
 <body>
-
+ 
 <div class="nav">
   <div class="nav-title">🇰🇷 Korean Vocab</div>
   <div class="nav-timer">Session: <b id="timer">00:00</b></div>
 </div>
-
+ 
 <div class="tabs">
   <button id="tabFlash"  class="active" onclick="switchTab('flash')">⚡ Flashcards</button>
   <button id="tabQuiz"   onclick="switchTab('quiz')">🎯 Quiz</button>
   <button id="tabBrowse" onclick="switchTab('browse')">📖 Browse</button>
 </div>
-
+ 
 <div class="main">
-
+ 
   <!-- MODULE FILTER -->
   <div class="filter-section" id="modSection">
     <span class="filter-label">Module</span>
     <div class="filter-scroll" id="modRow"></div>
   </div>
-
+ 
   <!-- CATEGORY FILTER -->
   <div class="filter-section" id="catSection">
     <span class="filter-label">Category</span>
     <div class="filter-scroll" id="catRow"></div>
   </div>
-
+ 
   <!-- DIRECTION -->
   <div class="dir-row" id="dirRow">
     <span>Direction:</span>
     <button id="dirKE" class="active" onclick="setDir('ke')">Korean → English</button>
     <button id="dirEK" onclick="setDir('ek')">English → Korean</button>
   </div>
-
+ 
   <!-- PROGRESS -->
   <div class="progress-row" id="progressRow">
     <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
     <span class="progress-label" id="progressLabel">0 / 0</span>
   </div>
-
+ 
   <!-- STATS -->
   <div class="stats">
     <div class="stat"><div class="stat-n" id="sTotal" style="color:#f0ede8">0</div><div class="stat-l">Words</div></div>
@@ -246,7 +269,7 @@ body {
     <div class="stat"><div class="stat-n" id="sHard"  style="color:#f0a87e">0</div><div class="stat-l">Hard</div></div>
     <div class="stat"><div class="stat-n" id="sWrong" style="color:#e05a5a">0</div><div class="stat-l">Again</div></div>
   </div>
-
+ 
   <!-- FLASHCARD -->
   <div id="flashPanel">
     <div class="card" id="card" onclick="flipCard()">
@@ -255,6 +278,7 @@ body {
       <div id="cardMain" class="card-kor">—</div>
       <div id="cardSub"  class="card-rom"></div>
       <div class="card-hint" id="cardHint">tap to reveal</div>
+      <div class="card-bottom"><button class="speak-btn" id="speakBtn" onclick="event.stopPropagation();speakCurrent()">🔊</button></div>
     </div>
     <div class="rate-hint" id="rateHint"></div>
     <div class="rate-row hidden" id="rateRow">
@@ -263,18 +287,19 @@ body {
       <button class="btn-good"  onclick="rate('good')">✓ Got It</button>
     </div>
   </div>
-
+ 
   <!-- QUIZ -->
   <div id="quizPanel" class="hidden">
     <div class="quiz-q">
       <div class="quiz-prompt" id="quizPrompt">What does this mean?</div>
       <div id="quizWord" class="card-kor" style="margin-bottom:6px">—</div>
       <div id="quizRom"  class="card-rom"></div>
+      <div class="quiz-speak-row"><button class="speak-btn" id="quizSpeakBtn" onclick="speakQuizWord()">🔊</button></div>
     </div>
     <div class="quiz-opts" id="quizOpts"></div>
     <div class="quiz-fb"  id="quizFb"></div>
   </div>
-
+ 
   <!-- BROWSE -->
   <div id="browsePanel" class="hidden">
     <input class="browse-search" type="text" id="browseSearch"
@@ -282,7 +307,7 @@ body {
     <div class="browse-count" id="browseCount"></div>
     <div class="browse-list"  id="browseList"></div>
   </div>
-
+ 
   <!-- DONE -->
   <div class="done" id="donePanel">
     <div style="font-size:2.5rem">🎉</div>
@@ -290,9 +315,9 @@ body {
     <div class="done-stats" id="doneStats"></div>
     <button onclick="restart()">Start Again</button>
   </div>
-
+ 
 </div>
-
+ 
 <script>
 const vocab = [
   {kor:'말해요',eng:'to speak',rom:'malhaeyo',cat:'Classroom Verbs',mod:0},
@@ -769,13 +794,13 @@ const vocab = [
   {kor:'웃어른',eng:'senior / elder',rom:'useoReun',cat:'People/Relations',mod:8},
   {kor:'선을 보다',eng:'to have a blind date',rom:'seoneul boda',cat:'Verbs/Actions',mod:8},
 ];
-
+ 
 // ── State ──────────────────────────────────────
 let tab = 'flash', selMod = 0, selCat = 'All', dir = 'ke';
 let deck = [], idx = 0, flipped = false;
 let scores = {good:0, hard:0, wrong:0};
 let ratings = {}, quizLocked = false;
-
+ 
 // ── Timer ──────────────────────────────────────
 (function(){
   var s=Date.now();
@@ -785,15 +810,15 @@ let ratings = {}, quizLocked = false;
       ('0'+Math.floor(t/60)).slice(-2)+':'+('0'+(t%60)).slice(-2);
   },1000);
 })();
-
+ 
 function $(id){ return document.getElementById(id); }
-
+ 
 function shuffle(a){
   var b=[].concat(a);
   for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}
   return b;
 }
-
+ 
 // ── Filtering ──────────────────────────────────
 function filtered(){
   return vocab.filter(function(v){
@@ -802,7 +827,7 @@ function filtered(){
     return modOk && catOk;
   });
 }
-
+ 
 function buildDeck(){
   var w=filtered();
   deck=[].concat(
@@ -813,7 +838,7 @@ function buildDeck(){
   );
   idx=0;
 }
-
+ 
 function updateStats(){
   var f=filtered();
   $('sTotal').textContent=f.length;
@@ -824,7 +849,7 @@ function updateStats(){
   $('progressFill').style.width=pct+'%';
   $('progressLabel').textContent=idx+' / '+deck.length;
 }
-
+ 
 // ── Build filters ──────────────────────────────
 function buildModFilter(){
   var mods=[0];
@@ -845,7 +870,7 @@ function buildModFilter(){
     row.appendChild(btn);
   });
 }
-
+ 
 function buildCatFilter(){
   // Only show categories that exist in current module filter
   var base=selMod===0?vocab:vocab.filter(function(v){return v.mod===selMod;});
@@ -867,7 +892,7 @@ function buildCatFilter(){
     row.appendChild(btn);
   });
 }
-
+ 
 // ── Tab switching ──────────────────────────────
 function switchTab(t){
   tab=t;
@@ -882,7 +907,7 @@ function switchTab(t){
   buildDeck();
   triggerRender();
 }
-
+ 
 function setDir(d){
   dir=d;
   $('dirKE').classList.toggle('active',d==='ke');
@@ -893,7 +918,7 @@ function setDir(d){
   else if(tab==='quiz') renderQuiz();
   updateStats();
 }
-
+ 
 function triggerRender(){
   $('donePanel').classList.remove('show');
   if(tab==='flash'){$('flashPanel').style.display='block';renderFlash();}
@@ -901,14 +926,14 @@ function triggerRender(){
   else renderBrowse();
   updateStats();
 }
-
+ 
 // ── FLASHCARD ──────────────────────────────────
 function renderFlash(){
   flipped=false;
   $('rateRow').classList.add('hidden');
   $('rateHint').textContent='';
   $('donePanel').classList.remove('show');
-
+ 
   if(idx>=deck.length){
     $('flashPanel').style.display='none';
     showDone(); return;
@@ -916,7 +941,7 @@ function renderFlash(){
   $('flashPanel').style.display='block';
   var w=deck[idx];
   $('cardMod').textContent=w.mod?'Module '+w.mod:'';
-
+ 
   if(dir==='ke'){
     $('cardLabel').textContent='Korean'; $('cardLabel').className='card-label';
     $('cardMain').className='card-kor'; $('cardMain').textContent=w.kor;
@@ -929,7 +954,7 @@ function renderFlash(){
   $('cardHint').textContent='tap to reveal';
   updateStats();
 }
-
+ 
 function flipCard(){
   if(idx>=deck.length||flipped) return;
   flipped=true;
@@ -946,20 +971,20 @@ function flipCard(){
   $('rateRow').classList.remove('hidden');
   $('rateHint').textContent='How did you do?';
 }
-
+ 
 function rate(r){
   if(!flipped||idx>=deck.length) return;
   ratings[deck[idx].kor]=r; scores[r]++; idx++;
   updateStats();
   setTimeout(renderFlash,80);
 }
-
+ 
 // ── QUIZ ───────────────────────────────────────
 function renderQuiz(){
   quizLocked=false;
   $('quizFb').textContent=''; $('quizFb').className='quiz-fb';
   $('donePanel').classList.remove('show');
-
+ 
   if(idx>=deck.length){
     $('quizPanel').classList.add('hidden');
     showDone(); return;
@@ -976,7 +1001,7 @@ function renderQuiz(){
   }
   var wrongs=shuffle(pool.filter(function(x){return x.kor!==w.kor;})).slice(0,3);
   var opts=shuffle([w].concat(wrongs));
-
+ 
   if(dir==='ke'){
     $('quizPrompt').textContent='What does this mean in English?';
     $('quizWord').className='card-kor'; $('quizWord').textContent=w.kor;
@@ -986,7 +1011,7 @@ function renderQuiz(){
     $('quizWord').className='card-eng'; $('quizWord').textContent=w.eng;
     $('quizRom').textContent='';
   }
-
+ 
   var el=$('quizOpts'); el.innerHTML='';
   opts.forEach(function(opt){
     var btn=document.createElement('button');
@@ -997,7 +1022,7 @@ function renderQuiz(){
   });
   updateStats();
 }
-
+ 
 function answerQuiz(btn,chosen,correct){
   if(quizLocked) return;
   quizLocked=true;
@@ -1019,7 +1044,7 @@ function answerQuiz(btn,chosen,correct){
   idx++; updateStats();
   setTimeout(renderQuiz,1500);
 }
-
+ 
 // ── BROWSE ─────────────────────────────────────
 function renderBrowse(){
   var search=($('browseSearch').value||'').toLowerCase().trim();
@@ -1029,7 +1054,7 @@ function renderBrowse(){
            w.eng.toLowerCase().indexOf(search)>-1||
            (w.rom&&w.rom.toLowerCase().indexOf(search)>-1);
   }):base;
-
+ 
   $('browseCount').textContent=words.length+' word'+(words.length===1?'':'s');
   var list=$('browseList'); list.innerHTML='';
   words.forEach(function(w){
@@ -1046,7 +1071,7 @@ function renderBrowse(){
     list.appendChild(d);
   });
 }
-
+ 
 // ── DONE ───────────────────────────────────────
 function showDone(){
   $('donePanel').classList.add('show');
@@ -1055,7 +1080,7 @@ function showDone(){
   var msg=pct>=80?'🔥 Excellent!':pct>=60?'👍 Good work!':'💪 Keep going!';
   $('doneStats').innerHTML=msg+'<br>Got it: <b>'+scores.good+'</b> &nbsp;|&nbsp; Hard: <b>'+scores.hard+'</b> &nbsp;|&nbsp; Again: <b>'+scores.wrong+'</b><br>Accuracy: <b>'+pct+'%</b><br><small style="color:#555">Words rated Hard or Again appear first next time</small>';
 }
-
+ 
 function restart(){
   scores={good:0,hard:0,wrong:0};
   $('donePanel').classList.remove('show');
@@ -1064,7 +1089,59 @@ function restart(){
   else if(tab==='quiz'){$('quizPanel').classList.remove('hidden');renderQuiz();}
   updateStats();
 }
-
+ 
+ 
+// ── SPEECH ────────────────────────────────────
+var synth = window.speechSynthesis;
+var korVoice = null;
+ 
+function loadKoreanVoice(){
+  var voices = synth.getVoices();
+  // Prefer a ko-KR voice
+  korVoice = voices.find(function(v){ return v.lang==='ko-KR'; }) ||
+             voices.find(function(v){ return v.lang.startsWith('ko'); }) ||
+             null;
+}
+ 
+// Voices load async on iOS — listen for the event
+if(synth.onvoiceschanged !== undefined){
+  synth.onvoiceschanged = loadKoreanVoice;
+}
+loadKoreanVoice();
+ 
+function speak(text, btnId){
+  if(!synth) return;
+  synth.cancel();
+ 
+  // Re-try voice load in case it wasn't ready
+  if(!korVoice) loadKoreanVoice();
+ 
+  var utt = new SpeechSynthesisUtterance(text);
+  utt.lang = 'ko-KR';
+  utt.rate = 0.85;
+  if(korVoice) utt.voice = korVoice;
+ 
+  var btn = btnId ? document.getElementById(btnId) : null;
+  if(btn){ btn.classList.add('speaking'); }
+  utt.onend = function(){ if(btn) btn.classList.remove('speaking'); };
+  utt.onerror = function(){ if(btn) btn.classList.remove('speaking'); };
+ 
+  synth.speak(utt);
+}
+ 
+function speakCurrent(){
+  if(idx >= deck.length) return;
+  var w = deck[idx];
+  // Always speak the Korean word regardless of direction
+  speak(w.kor, 'speakBtn');
+}
+ 
+function speakQuizWord(){
+  if(idx >= deck.length) return;
+  var w = deck[idx];
+  speak(w.kor, 'quizSpeakBtn');
+}
+ 
 // ── INIT ───────────────────────────────────────
 buildModFilter();
 buildCatFilter();
