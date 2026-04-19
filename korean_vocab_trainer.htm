@@ -1,273 +1,151 @@
-
-Copy
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Korean Vocab</title>
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: -apple-system, sans-serif;
-  background: #111; color: #f0ede8;
-  min-height: 100vh;
-  padding-bottom: env(safe-area-inset-bottom);
-}
- 
-/* NAV */
-.nav {
-  background: #1a1a1a; border-bottom: 1px solid #333;
-  padding: 12px 16px;
-  display: flex; justify-content: space-between; align-items: center;
-}
-.nav-title { font-size: 1.1rem; font-weight: 700; color: #f0a87e; }
-.nav-timer { font-size: 0.8rem; color: #888; }
-.nav-timer b { color: #e8624a; }
- 
-/* TABS */
-.tabs { display: flex; background: #1a1a1a; border-bottom: 1px solid #333; }
-.tabs button {
-  flex: 1; padding: 14px 4px;
-  background: none; border: none; border-bottom: 3px solid transparent;
-  color: #888; font-size: 0.8rem; font-weight: 600;
-  cursor: pointer; font-family: -apple-system, sans-serif;
-}
-.tabs button.active { color: #e8624a; border-bottom-color: #e8624a; }
- 
-/* MAIN */
-.main { padding: 14px; max-width: 640px; margin: 0 auto; }
- 
-/* FILTER SECTION */
-.filter-section { margin-bottom: 10px; }
-.filter-label {
-  font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.1em;
-  color: #666; margin-bottom: 5px; display: block;
-}
-.filter-scroll {
-  overflow-x: auto; -webkit-overflow-scrolling: touch;
-  white-space: nowrap; padding-bottom: 4px;
-}
-.filter-scroll button {
-  display: inline-block; padding: 6px 12px; margin-right: 5px;
-  background: #222; border: 1px solid #444; border-radius: 16px;
-  color: #aaa; font-size: 0.72rem; cursor: pointer;
-  font-family: -apple-system, sans-serif; white-space: nowrap;
-}
-.filter-scroll button.active {
-  background: #e8624a; border-color: #e8624a; color: white; font-weight: 600;
-}
-.filter-scroll button.mod-btn.active {
-  background: #4a90d9; border-color: #4a90d9;
-}
- 
-/* PROGRESS */
-.progress-row {
-  display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
-}
-.progress-bar {
-  flex: 1; height: 6px; background: #333; border-radius: 3px; overflow: hidden;
-}
-.progress-fill {
-  height: 100%; background: #e8624a; border-radius: 3px; transition: width 0.3s;
-}
-.progress-label { font-size: 0.72rem; color: #888; white-space: nowrap; }
-.word-count { font-size: 0.68rem; color: #555; text-align: right; margin-bottom: 8px; }
- 
-/* STATS */
-.stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-bottom: 12px; }
-.stat {
-  background: #1a1a1a; border: 1px solid #333;
-  border-radius: 10px; padding: 10px 8px; text-align: center;
-}
-.stat-n { font-size: 1.4rem; font-weight: 700; }
-.stat-l { font-size: 0.6rem; color: #888; text-transform: uppercase; margin-top: 2px; }
- 
-/* CARD */
-.card {
-  background: #1a1a1a; border: 1px solid #333; border-radius: 16px;
-  min-height: 200px; display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  padding: 28px 20px; text-align: center; margin-bottom: 10px;
-  cursor: pointer; position: relative; gap: 10px;
-  -webkit-tap-highlight-color: transparent;
-}
-.card:active { background: #222; }
-.card-label {
-  font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.1em;
-  color: #888; background: #2a2a2a; border: 1px solid #444;
-  padding: 3px 10px; border-radius: 10px;
-}
-.card-label.cat { color: #e8624a; border-color: #5a2a1a; background: #2a1a10; }
-.card-kor { font-size: 2.6rem; font-weight: 700; color: #f0ede8; line-height: 1.2; }
-.card-eng { font-size: 1.5rem; color: #f0ede8; font-style: italic; }
-.card-rom { font-size: 0.9rem; color: #f0a87e; }
-.card-hint { font-size: 0.62rem; color: #555; text-transform: uppercase; letter-spacing: 0.08em; }
-.card-mod { position: absolute; top: 14px; right: 14px; font-size: 0.6rem; color: #4a90d9; background: #1a2a3a; border: 1px solid #2a3a4a; padding: 2px 8px; border-radius: 8px; }
- 
-/* RATE BUTTONS */
-.rate-hint { text-align: center; font-size: 0.7rem; color: #666; margin-bottom: 8px; min-height: 18px; }
-.rate-row { display: flex; gap: 10px; margin-bottom: 12px; }
-.rate-row button {
-  flex: 1; padding: 18px 8px; border-radius: 12px; border: 1px solid;
-  font-size: 0.8rem; font-weight: 600; cursor: pointer;
-  font-family: -apple-system, sans-serif;
-  -webkit-tap-highlight-color: transparent;
-}
-.rate-row button:active { opacity: 0.7; }
-.btn-again { background: rgba(220,60,60,0.1); border-color: rgba(220,60,60,0.5); color: #e05a5a; }
-.btn-hard  { background: rgba(240,168,126,0.1); border-color: rgba(240,168,126,0.5); color: #f0a87e; }
-.btn-good  { background: rgba(80,180,120,0.1); border-color: rgba(80,180,120,0.5); color: #5bbf8a; }
- 
-/* DIR TOGGLE */
-.dir-row {
-  display: flex; align-items: center; justify-content: flex-end;
-  gap: 8px; margin-bottom: 10px; font-size: 0.7rem; color: #888;
-}
-.dir-row button {
-  padding: 6px 12px; background: #222; border: 1px solid #444;
-  border-radius: 16px; color: #aaa; font-size: 0.7rem;
-  cursor: pointer; font-family: -apple-system, sans-serif;
-}
-.dir-row button.active { background: #e8624a; border-color: #e8624a; color: white; }
- 
-/* QUIZ */
-.quiz-q {
-  background: #1a1a1a; border: 1px solid #333; border-radius: 16px;
-  padding: 28px 20px; text-align: center; margin-bottom: 10px;
-}
-.quiz-prompt { font-size: 0.65rem; color: #888; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px; }
-.quiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-.quiz-opt {
-  padding: 16px 10px; background: #1a1a1a; border: 1px solid #444;
-  border-radius: 12px; color: #f0ede8; font-size: 0.82rem;
-  text-align: left; cursor: pointer; line-height: 1.3;
-  font-family: -apple-system, sans-serif;
-  -webkit-tap-highlight-color: transparent;
-}
-.quiz-opt:active { background: #2a2a2a; }
-.quiz-opt.correct { border-color: #5bbf8a; background: rgba(80,180,120,0.12); color: #5bbf8a; }
-.quiz-opt.wrong   { border-color: #e05a5a; background: rgba(220,60,60,0.12); color: #e05a5a; }
-.quiz-fb { text-align: center; font-size: 0.8rem; min-height: 22px; color: #888; }
-.quiz-fb.ok { color: #5bbf8a; } .quiz-fb.no { color: #e05a5a; }
- 
-/* BROWSE */
-.browse-search {
-  width: 100%; padding: 10px 14px; background: #1a1a1a;
-  border: 1px solid #444; border-radius: 10px; color: #f0ede8;
-  font-size: 0.85rem; margin-bottom: 10px;
-  font-family: -apple-system, sans-serif;
-}
-.browse-search::placeholder { color: #555; }
-.browse-count { font-size: 0.68rem; color: #666; margin-bottom: 8px; }
-.browse-list {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(155px,1fr));
-  gap: 8px; max-height: 52vh; overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-}
-.browse-card {
-  background: #1a1a1a; border: 1px solid #333;
-  border-radius: 10px; padding: 12px;
-}
-.browse-kor { font-size: 1.1rem; font-weight: 700; margin-bottom: 2px; }
-.browse-rom { font-size: 0.65rem; color: #f0a87e; }
-.browse-eng { font-size: 0.75rem; color: #aaa; margin-top: 3px; }
-.browse-meta { display: flex; justify-content: space-between; margin-top: 5px; }
-.browse-cat { font-size: 0.55rem; color: #555; text-transform: uppercase; }
-.browse-mod { font-size: 0.6rem; color: #4a90d9; }
- 
-/* DONE */
-.done {
-  background: #1a1a1a; border: 1px solid #333; border-radius: 16px;
-  padding: 36px 20px; text-align: center; display: none;
-}
-.done.show { display: block; }
-.done-title { font-size: 1.5rem; font-weight: 700; margin: 10px 0 8px; }
-.done-stats { font-size: 0.82rem; color: #aaa; line-height: 1.9; margin-bottom: 18px; }
-.done button {
-  padding: 14px 32px; background: #e8624a; border: none;
-  border-radius: 10px; color: white; font-size: 0.85rem;
-  font-weight: 600; cursor: pointer; font-family: -apple-system, sans-serif;
-}
- 
- 
-/* SPEAK BUTTON */
-.speak-btn {
-  background: none;
-  border: 1px solid #2a3a4a;
-  border-radius: 50%;
-  width: 44px; height: 44px;
-  font-size: 1.2rem;
-  cursor: pointer;
-  color: #4a90d9;
-  display: flex; align-items: center; justify-content: center;
-  -webkit-tap-highlight-color: transparent;
-  flex-shrink: 0;
-}
-.speak-btn:active { background: #1a2a3a; }
-.speak-btn.speaking { color: #f0a87e; border-color: #f0a87e; animation: pulse 0.6s infinite alternate; }
-@keyframes pulse { from { opacity:1; } to { opacity:0.4; } }
-.card-bottom { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 4px; }
-.quiz-speak-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 6px; }
- 
-.hidden { display: none !important; }
- 
-@media (max-width: 400px) {
-  .stats { grid-template-columns: repeat(2,1fr); }
-  .quiz-opts { grid-template-columns: 1fr; }
-  .card-kor { font-size: 2rem; }
-}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,sans-serif;background:#111;color:#f0ede8;min-height:100vh;padding-bottom:env(safe-area-inset-bottom);}
+.nav{background:#1a1a1a;border-bottom:1px solid #333;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;}
+.nav-title{font-size:1.1rem;font-weight:700;color:#f0a87e;}
+.nav-timer{font-size:0.8rem;color:#888;}
+.nav-timer b{color:#e8624a;}
+.tabs{display:flex;background:#1a1a1a;border-bottom:1px solid #333;}
+.tabs button{flex:1;padding:13px 2px;background:none;border:none;border-bottom:3px solid transparent;color:#888;font-size:0.72rem;font-weight:600;cursor:pointer;font-family:-apple-system,sans-serif;-webkit-tap-highlight-color:transparent;}
+.tabs button.active{color:#e8624a;border-bottom-color:#e8624a;}
+.verb-tabs{display:flex;gap:6px;margin-bottom:12px;}
+.verb-tab{flex:1;padding:10px 6px;background:#1e1e1e;border:1px solid #333;border-radius:10px;color:#888;font-size:0.72rem;font-weight:600;text-align:center;cursor:pointer;font-family:-apple-system,sans-serif;-webkit-tap-highlight-color:transparent;}
+.verb-tab.active{background:#2a2200;border-color:#c8962a;color:#f0c060;}
+.main{padding:14px;max-width:640px;margin:0 auto;}
+.filter-section{margin-bottom:10px;}
+.filter-label{font-size:0.6rem;text-transform:uppercase;letter-spacing:0.1em;color:#666;margin-bottom:5px;display:block;}
+.filter-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;padding-bottom:4px;}
+.filter-scroll button{display:inline-block;padding:6px 12px;margin-right:5px;background:#222;border:1px solid #444;border-radius:16px;color:#aaa;font-size:0.72rem;cursor:pointer;font-family:-apple-system,sans-serif;white-space:nowrap;-webkit-tap-highlight-color:transparent;}
+.filter-scroll button.active{background:#e8624a;border-color:#e8624a;color:white;font-weight:600;}
+.filter-scroll button.mod-btn.active{background:#4a90d9;border-color:#4a90d9;}
+.filter-scroll button.vmod-btn.active{background:#c8962a;border-color:#c8962a;}
+.progress-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.progress-bar{flex:1;height:6px;background:#333;border-radius:3px;overflow:hidden;}
+.progress-fill{height:100%;background:#e8624a;border-radius:3px;transition:width 0.3s;}
+.progress-label{font-size:0.72rem;color:#888;white-space:nowrap;}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;}
+.stat{background:#1a1a1a;border:1px solid #333;border-radius:10px;padding:10px 8px;text-align:center;}
+.stat-n{font-size:1.4rem;font-weight:700;}
+.stat-l{font-size:0.6rem;color:#888;text-transform:uppercase;margin-top:2px;}
+.card{background:#1a1a1a;border:1px solid #333;border-radius:16px;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px;text-align:center;margin-bottom:10px;cursor:pointer;position:relative;gap:10px;-webkit-tap-highlight-color:transparent;}
+.card:active{background:#222;}
+.card-label{font-size:0.6rem;text-transform:uppercase;letter-spacing:0.1em;color:#888;background:#2a2a2a;border:1px solid #444;padding:3px 10px;border-radius:10px;}
+.card-label.cat{color:#e8624a;border-color:#5a2a1a;background:#2a1a10;}
+.card-label.tense{color:#f0c060;border-color:#5a4a00;background:#2a2200;}
+.card-kor{font-size:2.5rem;font-weight:700;color:#f0ede8;line-height:1.2;}
+.card-eng{font-size:1.5rem;color:#f0ede8;font-style:italic;}
+.card-rom{font-size:0.9rem;color:#f0a87e;}
+.card-hint{font-size:0.62rem;color:#555;text-transform:uppercase;letter-spacing:0.08em;}
+.card-mod{position:absolute;top:14px;right:14px;font-size:0.6rem;color:#4a90d9;background:#1a2a3a;border:1px solid #2a3a4a;padding:2px 8px;border-radius:8px;}
+.card-bottom{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:4px;}
+.speak-btn{background:none;border:1px solid #2a3a4a;border-radius:50%;width:44px;height:44px;font-size:1.2rem;cursor:pointer;color:#4a90d9;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;flex-shrink:0;}
+.speak-btn:active{background:#1a2a3a;}
+.speak-btn.speaking{color:#f0a87e;border-color:#f0a87e;animation:pulse 0.6s infinite alternate;}
+@keyframes pulse{from{opacity:1;}to{opacity:0.4;}}
+.rate-hint{text-align:center;font-size:0.7rem;color:#666;margin-bottom:8px;min-height:18px;}
+.rate-row{display:flex;gap:10px;margin-bottom:12px;}
+.rate-row button{flex:1;padding:18px 8px;border-radius:12px;border:1px solid;font-size:0.8rem;font-weight:600;cursor:pointer;font-family:-apple-system,sans-serif;-webkit-tap-highlight-color:transparent;}
+.rate-row button:active{opacity:0.7;}
+.btn-again{background:rgba(220,60,60,0.1);border-color:rgba(220,60,60,0.5);color:#e05a5a;}
+.btn-hard{background:rgba(240,168,126,0.1);border-color:rgba(240,168,126,0.5);color:#f0a87e;}
+.btn-good{background:rgba(80,180,120,0.1);border-color:rgba(80,180,120,0.5);color:#5bbf8a;}
+.dir-row{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-bottom:10px;font-size:0.7rem;color:#888;}
+.dir-row button{padding:6px 12px;background:#222;border:1px solid #444;border-radius:16px;color:#aaa;font-size:0.7rem;cursor:pointer;font-family:-apple-system,sans-serif;-webkit-tap-highlight-color:transparent;}
+.dir-row button.active{background:#e8624a;border-color:#e8624a;color:white;}
+.quiz-q{background:#1a1a1a;border:1px solid #333;border-radius:16px;padding:24px 20px;text-align:center;margin-bottom:10px;}
+.quiz-prompt{font-size:0.65rem;color:#888;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;}
+.quiz-speak-row{display:flex;align-items:center;justify-content:center;margin-top:8px;}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+.quiz-opt{padding:16px 10px;background:#1a1a1a;border:1px solid #444;border-radius:12px;color:#f0ede8;font-size:0.82rem;text-align:left;cursor:pointer;line-height:1.3;font-family:-apple-system,sans-serif;-webkit-tap-highlight-color:transparent;}
+.quiz-opt:active{background:#2a2a2a;}
+.quiz-opt.correct{border-color:#5bbf8a;background:rgba(80,180,120,0.12);color:#5bbf8a;}
+.quiz-opt.wrong{border-color:#e05a5a;background:rgba(220,60,60,0.12);color:#e05a5a;}
+.quiz-fb{text-align:center;font-size:0.8rem;min-height:22px;color:#888;}
+.quiz-fb.ok{color:#5bbf8a;}.quiz-fb.no{color:#e05a5a;}
+.conj-scroll{max-height:58vh;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.conj-table{width:100%;border-collapse:collapse;}
+.conj-table th{padding:8px 8px;font-size:0.6rem;text-transform:uppercase;letter-spacing:0.08em;text-align:left;border-bottom:1px solid #333;position:sticky;top:0;background:#111;}
+.conj-table th.pres{color:#5bbf8a;}.conj-table th.past{color:#e05a5a;}.conj-table th.fut{color:#4a90d9;}.conj-table th.base{color:#888;}
+.conj-table td{padding:10px 8px;border-bottom:1px solid #1e1e1e;font-size:0.82rem;vertical-align:top;}
+.conj-table tr:last-child td{border-bottom:none;}
+.conj-kor{font-size:0.95rem;font-weight:700;display:block;}
+.conj-rom{font-size:0.62rem;color:#f0a87e;}
+.conj-eng{font-size:0.68rem;color:#888;margin-top:2px;}
+.conj-tense{font-size:0.88rem;font-weight:600;display:block;}
+.conj-mod{font-size:0.58rem;color:#4a90d9;margin-top:2px;}
+.browse-search{width:100%;padding:10px 14px;background:#1a1a1a;border:1px solid #444;border-radius:10px;color:#f0ede8;font-size:0.85rem;margin-bottom:10px;font-family:-apple-system,sans-serif;}
+.browse-search::placeholder{color:#555;}
+.browse-count{font-size:0.68rem;color:#666;margin-bottom:8px;}
+.browse-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:8px;max-height:52vh;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.browse-card{background:#1a1a1a;border:1px solid #333;border-radius:10px;padding:12px;}
+.browse-kor{font-size:1.1rem;font-weight:700;margin-bottom:2px;}
+.browse-rom{font-size:0.65rem;color:#f0a87e;}
+.browse-eng{font-size:0.75rem;color:#aaa;margin-top:3px;}
+.browse-meta{display:flex;justify-content:space-between;margin-top:5px;}
+.browse-cat{font-size:0.55rem;color:#555;text-transform:uppercase;}
+.browse-mod{font-size:0.6rem;color:#4a90d9;}
+.done{background:#1a1a1a;border:1px solid #333;border-radius:16px;padding:36px 20px;text-align:center;display:none;}
+.done.show{display:block;}
+.done-title{font-size:1.5rem;font-weight:700;margin:10px 0 8px;}
+.done-stats{font-size:0.82rem;color:#aaa;line-height:1.9;margin-bottom:18px;}
+.done button{padding:14px 32px;background:#e8624a;border:none;border-radius:10px;color:white;font-size:0.85rem;font-weight:600;cursor:pointer;font-family:-apple-system,sans-serif;}
+.hidden{display:none!important;}
+@media(max-width:400px){.stats{grid-template-columns:repeat(2,1fr);}.quiz-opts{grid-template-columns:1fr;}.card-kor{font-size:2rem;}.conj-table td,.conj-table th{padding:8px 5px;}.conj-tense{font-size:0.78rem;}}
 </style>
 </head>
 <body>
- 
 <div class="nav">
   <div class="nav-title">🇰🇷 Korean Vocab</div>
   <div class="nav-timer">Session: <b id="timer">00:00</b></div>
 </div>
- 
 <div class="tabs">
-  <button id="tabFlash"  class="active" onclick="switchTab('flash')">⚡ Flashcards</button>
+  <button id="tabFlash"  class="active" onclick="switchTab('flash')">⚡ Cards</button>
   <button id="tabQuiz"   onclick="switchTab('quiz')">🎯 Quiz</button>
+  <button id="tabVerbs"  onclick="switchTab('verbs')">동사 Verbs</button>
   <button id="tabBrowse" onclick="switchTab('browse')">📖 Browse</button>
 </div>
- 
 <div class="main">
  
-  <!-- MODULE FILTER -->
-  <div class="filter-section" id="modSection">
-    <span class="filter-label">Module</span>
-    <div class="filter-scroll" id="modRow"></div>
+  <!-- VOCAB FILTERS -->
+  <div id="vocabFilters">
+    <div class="filter-section"><span class="filter-label">Module</span><div class="filter-scroll" id="modRow"></div></div>
+    <div class="filter-section"><span class="filter-label">Category</span><div class="filter-scroll" id="catRow"></div></div>
+    <div class="dir-row" id="dirRow">
+      <span>Direction:</span>
+      <button id="dirKE" class="active" onclick="setDir('ke')">Korean→English</button>
+      <button id="dirEK" onclick="setDir('ek')">English→Korean</button>
+    </div>
+    <div class="progress-row"><div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div><span class="progress-label" id="progressLabel">0/0</span></div>
+    <div class="stats">
+      <div class="stat"><div class="stat-n" id="sTotal" style="color:#f0ede8">0</div><div class="stat-l">Words</div></div>
+      <div class="stat"><div class="stat-n" id="sGood"  style="color:#5bbf8a">0</div><div class="stat-l">Got it</div></div>
+      <div class="stat"><div class="stat-n" id="sHard"  style="color:#f0a87e">0</div><div class="stat-l">Hard</div></div>
+      <div class="stat"><div class="stat-n" id="sWrong" style="color:#e05a5a">0</div><div class="stat-l">Again</div></div>
+    </div>
   </div>
  
-  <!-- CATEGORY FILTER -->
-  <div class="filter-section" id="catSection">
-    <span class="filter-label">Category</span>
-    <div class="filter-scroll" id="catRow"></div>
-  </div>
- 
-  <!-- DIRECTION -->
-  <div class="dir-row" id="dirRow">
-    <span>Direction:</span>
-    <button id="dirKE" class="active" onclick="setDir('ke')">Korean → English</button>
-    <button id="dirEK" onclick="setDir('ek')">English → Korean</button>
-  </div>
- 
-  <!-- PROGRESS -->
-  <div class="progress-row" id="progressRow">
-    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
-    <span class="progress-label" id="progressLabel">0 / 0</span>
-  </div>
- 
-  <!-- STATS -->
-  <div class="stats">
-    <div class="stat"><div class="stat-n" id="sTotal" style="color:#f0ede8">0</div><div class="stat-l">Words</div></div>
-    <div class="stat"><div class="stat-n" id="sGood"  style="color:#5bbf8a">0</div><div class="stat-l">Got it</div></div>
-    <div class="stat"><div class="stat-n" id="sHard"  style="color:#f0a87e">0</div><div class="stat-l">Hard</div></div>
-    <div class="stat"><div class="stat-n" id="sWrong" style="color:#e05a5a">0</div><div class="stat-l">Again</div></div>
+  <!-- VERB FILTERS -->
+  <div id="verbFilters" class="hidden">
+    <div class="filter-section"><span class="filter-label">Module</span><div class="filter-scroll" id="verbModRow"></div></div>
+    <div class="verb-tabs">
+      <button class="verb-tab active" id="vtabTable"  onclick="setVerbTab('table')">📋 Table</button>
+      <button class="verb-tab"        id="vtabVflash" onclick="setVerbTab('vflash')">⚡ Flashcards</button>
+      <button class="verb-tab"        id="vtabVquiz"  onclick="setVerbTab('vquiz')">🎯 Quiz</button>
+    </div>
+    <div class="progress-row" id="verbProgressRow" style="display:none"><div class="progress-bar"><div class="progress-fill" id="verbProgressFill" style="width:0%"></div></div><span class="progress-label" id="verbProgressLabel">0/0</span></div>
+    <div class="stats" id="verbStats" style="display:none">
+      <div class="stat"><div class="stat-n" id="vsTotal" style="color:#f0ede8">0</div><div class="stat-l">Verbs</div></div>
+      <div class="stat"><div class="stat-n" id="vsGood"  style="color:#5bbf8a">0</div><div class="stat-l">Got it</div></div>
+      <div class="stat"><div class="stat-n" id="vsHard"  style="color:#f0a87e">0</div><div class="stat-l">Hard</div></div>
+      <div class="stat"><div class="stat-n" id="vsWrong" style="color:#e05a5a">0</div><div class="stat-l">Again</div></div>
+    </div>
   </div>
  
   <!-- FLASHCARD -->
@@ -292,7 +170,7 @@ body {
   <div id="quizPanel" class="hidden">
     <div class="quiz-q">
       <div class="quiz-prompt" id="quizPrompt">What does this mean?</div>
-      <div id="quizWord" class="card-kor" style="margin-bottom:6px">—</div>
+      <div id="quizWord" class="card-kor" style="margin-bottom:4px">—</div>
       <div id="quizRom"  class="card-rom"></div>
       <div class="quiz-speak-row"><button class="speak-btn" id="quizSpeakBtn" onclick="speakQuizWord()">🔊</button></div>
     </div>
@@ -300,24 +178,65 @@ body {
     <div class="quiz-fb"  id="quizFb"></div>
   </div>
  
+  <!-- VERB TABLE -->
+  <div id="verbTablePanel" class="hidden">
+    <input class="browse-search" type="text" id="verbSearch" placeholder="Search verbs…" oninput="renderVerbTable()">
+    <div class="browse-count" id="verbCount"></div>
+    <div class="conj-scroll">
+      <table class="conj-table">
+        <thead><tr>
+          <th class="base">Verb 동사</th>
+          <th class="pres">Present 현재<br><small>~아요/어요</small></th>
+          <th class="past">Past 과거<br><small>~았/었어요</small></th>
+          <th class="fut">Future 미래<br><small>~ㄹ/을 거예요</small></th>
+        </tr></thead>
+        <tbody id="conjBody"></tbody>
+      </table>
+    </div>
+  </div>
+ 
+  <!-- VERB FLASHCARDS -->
+  <div id="verbFlashPanel" class="hidden">
+    <div class="card" id="vcard" onclick="vflipCard()">
+      <div class="card-mod" id="vcardMod"></div>
+      <div class="card-label tense" id="vcardLabel">—</div>
+      <div id="vcardMain" class="card-kor">—</div>
+      <div id="vcardSub"  class="card-rom"></div>
+      <div class="card-hint" id="vcardHint">tap to reveal</div>
+      <div class="card-bottom"><button class="speak-btn" id="vspeakBtn" onclick="event.stopPropagation();speakVCurrent()">🔊</button></div>
+    </div>
+    <div class="rate-hint" id="vrateHint"></div>
+    <div class="rate-row hidden" id="vrateRow">
+      <button class="btn-again" onclick="vrate('wrong')">✗ Again</button>
+      <button class="btn-hard"  onclick="vrate('hard')">~ Hard</button>
+      <button class="btn-good"  onclick="vrate('good')">✓ Got It</button>
+    </div>
+  </div>
+ 
+  <!-- VERB QUIZ -->
+  <div id="verbQuizPanel" class="hidden">
+    <div class="quiz-q">
+      <div class="quiz-prompt" id="vquizPrompt">—</div>
+      <div id="vquizWord" class="card-kor" style="margin-bottom:4px">—</div>
+      <div id="vquizSub"  class="card-rom"></div>
+      <div class="quiz-speak-row"><button class="speak-btn" id="vquizSpeakBtn" onclick="speakVQuizWord()">🔊</button></div>
+    </div>
+    <div class="quiz-opts" id="vquizOpts"></div>
+    <div class="quiz-fb"  id="vquizFb"></div>
+  </div>
+ 
   <!-- BROWSE -->
   <div id="browsePanel" class="hidden">
-    <input class="browse-search" type="text" id="browseSearch"
-           placeholder="Search Korean or English..." oninput="renderBrowse()">
+    <input class="browse-search" type="text" id="browseSearch" placeholder="Search Korean or English…" oninput="renderBrowse()">
     <div class="browse-count" id="browseCount"></div>
-    <div class="browse-list"  id="browseList"></div>
+    <div class="browse-list" id="browseList"></div>
   </div>
  
-  <!-- DONE -->
-  <div class="done" id="donePanel">
-    <div style="font-size:2.5rem">🎉</div>
-    <div class="done-title">Session Complete!</div>
-    <div class="done-stats" id="doneStats"></div>
-    <button onclick="restart()">Start Again</button>
-  </div>
+  <!-- DONE panels -->
+  <div class="done" id="donePanel"><div style="font-size:2.5rem">🎉</div><div class="done-title">Session Complete!</div><div class="done-stats" id="doneStats"></div><button onclick="restart()">Start Again</button></div>
+  <div class="done" id="vdonePanel"><div style="font-size:2.5rem">🎉</div><div class="done-title">Verb Session Complete!</div><div class="done-stats" id="vdoneStats"></div><button onclick="vrestart()">Start Again</button></div>
  
 </div>
- 
 <script>
 const vocab = [
   {kor:'말해요',eng:'to speak',rom:'malhaeyo',cat:'Classroom Verbs',mod:0},
@@ -795,359 +714,309 @@ const vocab = [
   {kor:'선을 보다',eng:'to have a blind date',rom:'seoneul boda',cat:'Verbs/Actions',mod:8},
 ];
  
-// ── State ──────────────────────────────────────
-let tab = 'flash', selMod = 0, selCat = 'All', dir = 'ke';
-let deck = [], idx = 0, flipped = false;
-let scores = {good:0, hard:0, wrong:0};
-let ratings = {}, quizLocked = false;
+const verbs = [
+  {kor:'말하다',eng:'to speak',rom:'malhada',mod:1,pres:'말해요',past:'말했어요',fut:'말할 거예요'},
+  {kor:'듣다',eng:'to listen',rom:'deutda',mod:1,pres:'들어요',past:'들었어요',fut:'들을 거예요'},
+  {kor:'쓰다',eng:'to write',rom:'sseuda',mod:1,pres:'써요',past:'썼어요',fut:'쓸 거예요'},
+  {kor:'읽다',eng:'to read',rom:'ikda',mod:1,pres:'읽어요',past:'읽었어요',fut:'읽을 거예요'},
+  {kor:'따라하다',eng:'to repeat after me',rom:'ttarahada',mod:1,pres:'따라해요',past:'따라했어요',fut:'따라할 거예요'},
+  {kor:'알다',eng:'to know',rom:'alda',mod:1,pres:'알아요',past:'알았어요',fut:'알 거예요'},
+  {kor:'모르다',eng:'to not know',rom:'moreuda',mod:1,pres:'몰라요',past:'몰랐어요',fut:'모를 거예요'},
+  {kor:'공부하다',eng:'to study',rom:'gongbuhada',mod:3,pres:'공부해요',past:'공부했어요',fut:'공부할 거예요'},
+  {kor:'밥을 먹다',eng:'to have a meal',rom:'babeul meokda',mod:3,pres:'밥을 먹어요',past:'밥을 먹었어요',fut:'밥을 먹을 거예요'},
+  {kor:'숙제를 하다',eng:'to do homework',rom:'sukjereul hada',mod:3,pres:'숙제를 해요',past:'숙제를 했어요',fut:'숙제를 할 거예요'},
+  {kor:'영화를 보다',eng:'to watch a movie',rom:'yeonghwareul boda',mod:3,pres:'영화를 봐요',past:'영화를 봤어요',fut:'영화를 볼 거예요'},
+  {kor:'옷을 사다',eng:'to buy clothes',rom:'oseul sada',mod:3,pres:'옷을 사요',past:'옷을 샀어요',fut:'옷을 살 거예요'},
+  {kor:'운동하다',eng:'to exercise',rom:'undonghada',mod:3,pres:'운동해요',past:'운동했어요',fut:'운동할 거예요'},
+  {kor:'일하다',eng:'to work',rom:'ilhada',mod:3,pres:'일해요',past:'일했어요',fut:'일할 거예요'},
+  {kor:'자다',eng:'to sleep',rom:'jada',mod:3,pres:'자요',past:'잤어요',fut:'잘 거예요'},
+  {kor:'책을 읽다',eng:'to read a book',rom:'chaegeul ikda',mod:3,pres:'책을 읽어요',past:'책을 읽었어요',fut:'책을 읽을 거예요'},
+  {kor:'친구를 만나다',eng:'to meet a friend',rom:'chingureul mannada',mod:3,pres:'친구를 만나요',past:'친구를 만났어요',fut:'친구를 만날 거예요'},
+  {kor:'커피를 마시다',eng:'to drink coffee',rom:'keopireul masida',mod:3,pres:'커피를 마셔요',past:'커피를 마셨어요',fut:'커피를 마실 거예요'},
+  {kor:'태권도를 배우다',eng:'to learn Taekwondo',rom:'taegwondoreul baeuda',mod:3,pres:'태권도를 배워요',past:'태권도를 배웠어요',fut:'태권도를 배울 거예요'},
+  {kor:'하다',eng:'to do',rom:'hada',mod:3,pres:'해요',past:'했어요',fut:'할 거예요'},
+  {kor:'쉬다',eng:'to rest',rom:'swida',mod:3,pres:'쉬어요',past:'쉬었어요',fut:'쉴 거예요'},
+  {kor:'보다',eng:'to see / watch',rom:'boda',mod:3,pres:'봐요',past:'봤어요',fut:'볼 거예요'},
+  {kor:'사다',eng:'to buy',rom:'sada',mod:3,pres:'사요',past:'샀어요',fut:'살 거예요'},
+  {kor:'먹다',eng:'to eat',rom:'meokda',mod:3,pres:'먹어요',past:'먹었어요',fut:'먹을 거예요'},
+  {kor:'마시다',eng:'to drink',rom:'masida',mod:3,pres:'마셔요',past:'마셨어요',fut:'마실 거예요'},
+  {kor:'배우다',eng:'to learn',rom:'baeuda',mod:3,pres:'배워요',past:'배웠어요',fut:'배울 거예요'},
+  {kor:'아르바이트하다',eng:'to work part-time',rom:'areubaiteuhada',mod:3,pres:'아르바이트해요',past:'아르바이트했어요',fut:'아르바이트할 거예요'},
+  {kor:'만나다',eng:'to meet',rom:'mannada',mod:3,pres:'만나요',past:'만났어요',fut:'만날 거예요'},
+  {kor:'가르치다',eng:'to teach',rom:'gareuchida',mod:3,pres:'가르쳐요',past:'가르쳤어요',fut:'가르칠 거예요'},
+  {kor:'구경하다',eng:'to sightsee',rom:'gugyeonghada',mod:4,pres:'구경해요',past:'구경했어요',fut:'구경할 거예요'},
+  {kor:'쇼핑하다',eng:'to shop',rom:'syopinghada',mod:4,pres:'쇼핑해요',past:'쇼핑했어요',fut:'쇼핑할 거예요'},
+  {kor:'알다',eng:'to know / understand',rom:'alda',mod:4,pres:'알아요',past:'알았어요',fut:'알 거예요'},
+  {kor:'잘 지내다',eng:'to be doing well',rom:'jal jinaeda',mod:4,pres:'잘 지내요',past:'잘 지냈어요',fut:'잘 지낼 거예요'},
+  {kor:'사랑하다',eng:'to love',rom:'saranghada',mod:4,pres:'사랑해요',past:'사랑했어요',fut:'사랑할 거예요'},
+  {kor:'미안하다',eng:'to be sorry',rom:'mianhada',mod:5,pres:'미안해요',past:'미안했어요',fut:'미안할 거예요'},
+  {kor:'세수하다',eng:'to wash one\'s face',rom:'sesuhada',mod:5,pres:'세수해요',past:'세수했어요',fut:'세수할 거예요'},
+  {kor:'이를 닦다',eng:'to brush one\'s teeth',rom:'ireul dakda',mod:5,pres:'이를 닦아요',past:'이를 닦았어요',fut:'이를 닦을 거예요'},
+  {kor:'산책하다',eng:'to stroll',rom:'sanchaek hada',mod:5,pres:'산책해요',past:'산책했어요',fut:'산책할 거예요'},
+  {kor:'사진을 찍다',eng:'to take a photo',rom:'sajineul jjikda',mod:5,pres:'사진을 찍어요',past:'사진을 찍었어요',fut:'사진을 찍을 거예요'},
+  {kor:'끝나다',eng:'to be finished',rom:'kkeunnada',mod:5,pres:'끝나요',past:'끝났어요',fut:'끝날 거예요'},
+  {kor:'앉다',eng:'to sit down',rom:'anta',mod:6,pres:'앉아요',past:'앉았어요',fut:'앉을 거예요'},
+  {kor:'주다',eng:'to give',rom:'juda',mod:6,pres:'줘요',past:'줬어요',fut:'줄 거예요'},
+  {kor:'기다리다',eng:'to wait',rom:'gidarida',mod:6,pres:'기다려요',past:'기다렸어요',fut:'기다릴 거예요'},
+  {kor:'좋아하다',eng:'to like',rom:'joahada',mod:6,pres:'좋아해요',past:'좋아했어요',fut:'좋아할 거예요'},
+  {kor:'맛있다',eng:'to be delicious',rom:'masitda',mod:6,pres:'맛있어요',past:'맛있었어요',fut:'맛있을 거예요'},
+  {kor:'좋다',eng:'to be good',rom:'jota',mod:6,pres:'좋아요',past:'좋았어요',fut:'좋을 거예요'},
+  {kor:'싸다',eng:'to be cheap',rom:'ssada',mod:6,pres:'싸요',past:'쌌어요',fut:'쌀 거예요'},
+  {kor:'복잡하다',eng:'to be crowded',rom:'bokjapada',mod:6,pres:'복잡해요',past:'복잡했어요',fut:'복잡할 거예요'},
+  {kor:'팔다',eng:'to sell',rom:'palda',mod:6,pres:'팔아요',past:'팔았어요',fut:'팔 거예요'},
+  {kor:'깨끗하다',eng:'to be clean',rom:'kkaekkeuthada',mod:6,pres:'깨끗해요',past:'깨끗했어요',fut:'깨끗할 거예요'},
+  {kor:'전화하다',eng:'to call',rom:'jeonhwahada',mod:6,pres:'전화해요',past:'전화했어요',fut:'전화할 거예요'},
+  {kor:'비싸다',eng:'to be expensive',rom:'bissada',mod:6,pres:'비싸요',past:'비쌌어요',fut:'비쌀 거예요'},
+  {kor:'깎아 주다',eng:'to give a discount',rom:'kkakka juda',mod:6,pres:'깎아 줘요',past:'깎아 줬어요',fut:'깎아 줄 거예요'},
+  {kor:'눈이 오다',eng:'to snow',rom:'nuni oda',mod:7,pres:'눈이 와요',past:'눈이 왔어요',fut:'눈이 올 거예요'},
+  {kor:'덥다',eng:'to be hot',rom:'deopda',mod:7,pres:'더워요',past:'더웠어요',fut:'더울 거예요'},
+  {kor:'따뜻하다',eng:'to be warm',rom:'ttadeutatda',mod:7,pres:'따뜻해요',past:'따뜻했어요',fut:'따뜻할 거예요'},
+  {kor:'맑다',eng:'to be clear / sunny',rom:'makda',mod:7,pres:'맑아요',past:'맑았어요',fut:'맑을 거예요'},
+  {kor:'비가 오다',eng:'to rain',rom:'biga oda',mod:7,pres:'비가 와요',past:'비가 왔어요',fut:'비가 올 거예요'},
+  {kor:'시원하다',eng:'to be cool / refreshing',rom:'siwonhada',mod:7,pres:'시원해요',past:'시원했어요',fut:'시원할 거예요'},
+  {kor:'춥다',eng:'to be cold',rom:'chupda',mod:7,pres:'추워요',past:'추웠어요',fut:'추울 거예요'},
+  {kor:'흐리다',eng:'to be cloudy',rom:'heurida',mod:7,pres:'흐려요',past:'흐렸어요',fut:'흐릴 거예요'},
+  {kor:'가볍다',eng:'to be light',rom:'gabyeopda',mod:7,pres:'가벼워요',past:'가벼웠어요',fut:'가벼울 거예요'},
+  {kor:'무겁다',eng:'to be heavy',rom:'mugeopda',mod:7,pres:'무거워요',past:'무거웠어요',fut:'무거울 거예요'},
+  {kor:'쉽다',eng:'to be easy',rom:'swipda',mod:7,pres:'쉬워요',past:'쉬웠어요',fut:'쉬울 거예요'},
+  {kor:'어렵다',eng:'to be difficult',rom:'eoryeopda',mod:7,pres:'어려워요',past:'어려웠어요',fut:'어려울 거예요'},
+  {kor:'맵다',eng:'to be spicy',rom:'maepda',mod:7,pres:'매워요',past:'매웠어요',fut:'매울 거예요'},
+  {kor:'재미있다',eng:'to be interesting',rom:'jaemiitda',mod:7,pres:'재미있어요',past:'재미있었어요',fut:'재미있을 거예요'},
+  {kor:'재미없다',eng:'to be boring',rom:'jaemieopda',mod:7,pres:'재미없어요',past:'재미없었어요',fut:'재미없을 거예요'},
+  {kor:'어떻다',eng:'to be how',rom:'eotteota',mod:7,pres:'어때요',past:'어땠어요',fut:'어떨 거예요'},
+  {kor:'이야기하다',eng:'to talk',rom:'iyagihada',mod:7,pres:'이야기해요',past:'이야기했어요',fut:'이야기할 거예요'},
+  {kor:'만들다',eng:'to make',rom:'mandeulda',mod:7,pres:'만들어요',past:'만들었어요',fut:'만들 거예요'},
+  {kor:'수영하다',eng:'to swim',rom:'suyeonghada',mod:7,pres:'수영해요',past:'수영했어요',fut:'수영할 거예요'},
+  {kor:'게임을 하다',eng:'to play a game',rom:'geimeul hada',mod:8,pres:'게임을 해요',past:'게임을 했어요',fut:'게임을 할 거예요'},
+  {kor:'골프를 치다',eng:'to play golf',rom:'golpeureul chida',mod:8,pres:'골프를 쳐요',past:'골프를 쳤어요',fut:'골프를 칠 거예요'},
+  {kor:'기타를 치다',eng:'to play guitar',rom:'gitareul chida',mod:8,pres:'기타를 쳐요',past:'기타를 쳤어요',fut:'기타를 칠 거예요'},
+  {kor:'농구를 하다',eng:'to play basketball',rom:'nonggureul hada',mod:8,pres:'농구를 해요',past:'농구를 했어요',fut:'농구를 할 거예요'},
+  {kor:'당구를 치다',eng:'to play billiards',rom:'danggureul chida',mod:8,pres:'당구를 쳐요',past:'당구를 쳤어요',fut:'당구를 칠 거예요'},
+  {kor:'스케이트를 타다',eng:'to skate',rom:'seukeiteu reul tada',mod:8,pres:'스케이트를 타요',past:'스케이트를 탔어요',fut:'스케이트를 탈 거예요'},
+  {kor:'스키를 타다',eng:'to ski',rom:'seukireul tada',mod:8,pres:'스키를 타요',past:'스키를 탔어요',fut:'스키를 탈 거예요'},
+  {kor:'자전거를 타다',eng:'to ride a bike',rom:'jajeongeoreul tada',mod:8,pres:'자전거를 타요',past:'자전거를 탔어요',fut:'자전거를 탈 거예요'},
+  {kor:'축구를 하다',eng:'to play soccer',rom:'chukgureul hada',mod:8,pres:'축구를 해요',past:'축구를 했어요',fut:'축구를 할 거예요'},
+  {kor:'테니스를 치다',eng:'to play tennis',rom:'teniseureul chida',mod:8,pres:'테니스를 쳐요',past:'테니스를 쳤어요',fut:'테니스를 칠 거예요'},
+  {kor:'피아노를 치다',eng:'to play piano',rom:'pianoreul chida',mod:8,pres:'피아노를 쳐요',past:'피아노를 쳤어요',fut:'피아노를 칠 거예요'},
+  {kor:'낮잠을 자다',eng:'to take a nap',rom:'najjameul jada',mod:8,pres:'낮잠을 자요',past:'낮잠을 잤어요',fut:'낮잠을 잘 거예요'},
+  {kor:'노래방에 가다',eng:'to go to karaoke',rom:'noraebange gada',mod:8,pres:'노래방에 가요',past:'노래방에 갔어요',fut:'노래방에 갈 거예요'},
+  {kor:'등산하다',eng:'to climb a mountain',rom:'deungsan hada',mod:8,pres:'등산해요',past:'등산했어요',fut:'등산할 거예요'},
+  {kor:'산책하다',eng:'to stroll',rom:'sanchaek hada',mod:8,pres:'산책해요',past:'산책했어요',fut:'산책할 거예요'},
+  {kor:'여행하다',eng:'to travel',rom:'yeohaeng hada',mod:8,pres:'여행해요',past:'여행했어요',fut:'여행할 거예요'},
+  {kor:'찜질방에 가다',eng:'to go to a sauna',rom:'jjimjilbange gada',mod:8,pres:'찜질방에 가요',past:'찜질방에 갔어요',fut:'찜질방에 갈 거예요'},
+  {kor:'걷다',eng:'to walk',rom:'geotda',mod:8,pres:'걸어요',past:'걸었어요',fut:'걸을 거예요'},
+  {kor:'타다',eng:'to ride',rom:'tada',mod:8,pres:'타요',past:'탔어요',fut:'탈 거예요'},
+  {kor:'걸어서 가다',eng:'to go on foot',rom:'georeoseo gada',mod:8,pres:'걸어서 가요',past:'걸어서 갔어요',fut:'걸어서 갈 거예요'},
+  {kor:'듣다',eng:'to listen',rom:'deutda',mod:8,pres:'들어요',past:'들었어요',fut:'들을 거예요'},
+  {kor:'심심하다',eng:'to be bored',rom:'simsimhada',mod:8,pres:'심심해요',past:'심심했어요',fut:'심심할 거예요'},
+  {kor:'가깝다',eng:'to be close',rom:'gakkapda',mod:8,pres:'가까워요',past:'가까웠어요',fut:'가까울 거예요'},
+  {kor:'많다',eng:'to be a lot / many',rom:'manta',mod:8,pres:'많아요',past:'많았어요',fut:'많을 거예요'},
+  {kor:'피곤하다',eng:'to be tired',rom:'pigonhada',mod:8,pres:'피곤해요',past:'피곤했어요',fut:'피곤할 거예요'},
+  {kor:'크다',eng:'to be big',rom:'keuda',mod:8,pres:'커요',past:'컸어요',fut:'클 거예요'},
+  {kor:'소개하다',eng:'to introduce',rom:'sogaehada',mod:8,pres:'소개해요',past:'소개했어요',fut:'소개할 거예요'},
+  {kor:'선을 보다',eng:'to have a blind date',rom:'seoneul boda',mod:8,pres:'선을 봐요',past:'선을 봤어요',fut:'선을 볼 거예요'},
+];
  
-// ── Timer ──────────────────────────────────────
-(function(){
-  var s=Date.now();
-  setInterval(function(){
-    var t=Math.floor((Date.now()-s)/1000);
-    document.getElementById('timer').textContent=
-      ('0'+Math.floor(t/60)).slice(-2)+':'+('0'+(t%60)).slice(-2);
-  },1000);
-})();
+// ── Timer ──
+(function(){var s=Date.now();setInterval(function(){var t=Math.floor((Date.now()-s)/1000);document.getElementById('timer').textContent=('0'+Math.floor(t/60)).slice(-2)+':'+('0'+(t%60)).slice(-2);},1000);})();
+function $(id){return document.getElementById(id);}
+function shuffle(a){var b=[].concat(a);for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}return b;}
  
-function $(id){ return document.getElementById(id); }
- 
-function shuffle(a){
-  var b=[].concat(a);
-  for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}
-  return b;
+// ── Speech ──
+var synth=window.speechSynthesis,korVoice=null;
+function loadKorVoice(){var v=synth.getVoices();korVoice=v.find(function(x){return x.lang==='ko-KR';})||v.find(function(x){return x.lang.startsWith('ko');})||null;}
+if(synth.onvoiceschanged!==undefined)synth.onvoiceschanged=loadKorVoice;
+loadKorVoice();
+function speak(text,btnId){
+  if(!synth)return;synth.cancel();if(!korVoice)loadKorVoice();
+  var u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';u.rate=0.85;if(korVoice)u.voice=korVoice;
+  var btn=btnId?$(btnId):null;if(btn)btn.classList.add('speaking');
+  u.onend=function(){if(btn)btn.classList.remove('speaking');};u.onerror=function(){if(btn)btn.classList.remove('speaking');};
+  synth.speak(u);
 }
+function speakCurrent(){if(idx<deck.length)speak(deck[idx].kor,'speakBtn');}
+function speakQuizWord(){if(idx<deck.length)speak(deck[idx].kor,'quizSpeakBtn');}
+function speakVCurrent(){if(vIdx<vDeck.length)speak(vDeck[vIdx].v.kor,'vspeakBtn');}
+function speakVQuizWord(){if(vIdx<vDeck.length)speak(vDeck[vIdx].v.kor,'vquizSpeakBtn');}
  
-// ── Filtering ──────────────────────────────────
-function filtered(){
-  return vocab.filter(function(v){
-    var modOk  = selMod===0 || v.mod===selMod;
-    var catOk  = selCat==='All' || v.cat===selCat;
-    return modOk && catOk;
-  });
-}
+// ════════════════════ VOCAB ════════════════════
+var tab='flash',selMod=0,selCat='All',dir='ke';
+var deck=[],idx=0,flipped=false,scores={good:0,hard:0,wrong:0},ratings={},quizLocked=false;
  
-function buildDeck(){
-  var w=filtered();
-  deck=[].concat(
-    shuffle(w.filter(function(v){return ratings[v.kor]==='wrong';})),
-    shuffle(w.filter(function(v){return ratings[v.kor]==='hard';})),
-    shuffle(w.filter(function(v){return !ratings[v.kor];})),
-    shuffle(w.filter(function(v){return ratings[v.kor]==='good';}))
-  );
-  idx=0;
-}
+function filtered(){return vocab.filter(function(v){return(selMod===0||v.mod===selMod)&&(selCat==='All'||v.cat===selCat);});}
+function buildDeck(){var w=filtered();deck=[].concat(shuffle(w.filter(function(v){return ratings[v.kor]==='wrong';})),shuffle(w.filter(function(v){return ratings[v.kor]==='hard';})),shuffle(w.filter(function(v){return!ratings[v.kor];})),shuffle(w.filter(function(v){return ratings[v.kor]==='good';})));idx=0;}
+function updateStats(){var f=filtered();$('sTotal').textContent=f.length;$('sGood').textContent=scores.good;$('sHard').textContent=scores.hard;$('sWrong').textContent=scores.wrong;var pct=deck.length?Math.round(idx/deck.length*100):0;$('progressFill').style.width=pct+'%';$('progressLabel').textContent=idx+'/'+deck.length;}
  
-function updateStats(){
-  var f=filtered();
-  $('sTotal').textContent=f.length;
-  $('sGood').textContent=scores.good;
-  $('sHard').textContent=scores.hard;
-  $('sWrong').textContent=scores.wrong;
-  var pct=deck.length?Math.round(idx/deck.length*100):0;
-  $('progressFill').style.width=pct+'%';
-  $('progressLabel').textContent=idx+' / '+deck.length;
-}
- 
-// ── Build filters ──────────────────────────────
 function buildModFilter(){
-  var mods=[0];
-  var seen={};
-  vocab.forEach(function(v){ if(v.mod && !seen[v.mod]){seen[v.mod]=1;mods.push(v.mod);} });
-  mods.sort(function(a,b){return a-b;});
-  var row=$('modRow'); row.innerHTML='';
-  mods.forEach(function(m){
-    var btn=document.createElement('button');
-    btn.className='mod-btn'+(m===selMod?' active':'');
-    btn.textContent=m===0?'All Modules':'Module '+m;
-    btn.onclick=function(){
-      selMod=m; selCat='All';
-      scores={good:0,hard:0,wrong:0};
-      buildModFilter(); buildCatFilter(); buildDeck();
-      triggerRender();
-    };
-    row.appendChild(btn);
-  });
+  var mods=[0],seen={};vocab.forEach(function(v){if(v.mod&&!seen[v.mod]){seen[v.mod]=1;mods.push(v.mod);}});mods.sort(function(a,b){return a-b;});
+  var row=$('modRow');row.innerHTML='';
+  mods.forEach(function(m){var btn=document.createElement('button');btn.className='mod-btn'+(m===selMod?' active':'');btn.textContent=m===0?'All':'M'+m;btn.onclick=function(){selMod=m;selCat='All';scores={good:0,hard:0,wrong:0};buildModFilter();buildCatFilter();buildDeck();triggerRender();};row.appendChild(btn);});
 }
- 
 function buildCatFilter(){
-  // Only show categories that exist in current module filter
   var base=selMod===0?vocab:vocab.filter(function(v){return v.mod===selMod;});
-  var cats=['All'];
-  var seen={};
-  base.forEach(function(v){if(!seen[v.cat]){seen[v.cat]=1;cats.push(v.cat);}});
-  cats.sort(function(a,b){return a==='All'?-1:b==='All'?1:a.localeCompare(b);});
-  var row=$('catRow'); row.innerHTML='';
-  cats.forEach(function(c){
-    var btn=document.createElement('button');
-    btn.className=(c===selCat?'active':'');
-    btn.textContent=c;
-    btn.onclick=function(){
-      selCat=c;
-      scores={good:0,hard:0,wrong:0};
-      buildCatFilter(); buildDeck();
-      triggerRender();
-    };
-    row.appendChild(btn);
-  });
+  var cats=['All'],seen={};base.forEach(function(v){if(!seen[v.cat]){seen[v.cat]=1;cats.push(v.cat);}});cats.sort(function(a,b){return a==='All'?-1:b==='All'?1:a.localeCompare(b);});
+  var row=$('catRow');row.innerHTML='';
+  cats.forEach(function(c){var btn=document.createElement('button');btn.className=(c===selCat?'active':'');btn.textContent=c;btn.onclick=function(){selCat=c;scores={good:0,hard:0,wrong:0};buildCatFilter();buildDeck();triggerRender();};row.appendChild(btn);});
 }
+function setDir(d){dir=d;$('dirKE').classList.toggle('active',d==='ke');$('dirEK').classList.toggle('active',d==='ek');scores={good:0,hard:0,wrong:0};buildDeck();if(tab==='flash')renderFlash();else if(tab==='quiz')renderQuiz();updateStats();}
  
-// ── Tab switching ──────────────────────────────
-function switchTab(t){
-  tab=t;
-  ['flash','quiz','browse'].forEach(function(x){
-    $(x+'Panel').classList.toggle('hidden',x!==t);
-    $('tab'+x.charAt(0).toUpperCase()+x.slice(1)).classList.toggle('active',x===t);
-  });
-  var hide=t==='browse';
-  $('dirRow').classList.toggle('hidden',hide);
-  $('progressRow').classList.toggle('hidden',hide);
-  scores={good:0,hard:0,wrong:0};
-  buildDeck();
-  triggerRender();
+function renderFlash(){
+  flipped=false;$('rateRow').classList.add('hidden');$('rateHint').textContent='';$('donePanel').classList.remove('show');
+  if(idx>=deck.length){$('flashPanel').style.display='none';showDone();return;}
+  $('flashPanel').style.display='block';var w=deck[idx];$('cardMod').textContent=w.mod?'M'+w.mod:'';
+  if(dir==='ke'){$('cardLabel').textContent='Korean';$('cardLabel').className='card-label';$('cardMain').className='card-kor';$('cardMain').textContent=w.kor;$('cardSub').textContent=w.rom;}
+  else{$('cardLabel').textContent='English';$('cardLabel').className='card-label';$('cardMain').className='card-eng';$('cardMain').textContent=w.eng;$('cardSub').textContent='';}
+  $('cardHint').textContent='tap to reveal';updateStats();
 }
+function flipCard(){
+  if(idx>=deck.length||flipped)return;flipped=true;var w=deck[idx];
+  $('cardLabel').textContent=w.cat;$('cardLabel').className='card-label cat';
+  if(dir==='ke'){$('cardMain').className='card-eng';$('cardMain').textContent=w.eng;$('cardSub').textContent='';}
+  else{$('cardMain').className='card-kor';$('cardMain').textContent=w.kor;$('cardSub').textContent=w.rom;}
+  $('cardHint').textContent='';$('rateRow').classList.remove('hidden');$('rateHint').textContent='How did you do?';
+}
+function rate(r){if(!flipped||idx>=deck.length)return;ratings[deck[idx].kor]=r;scores[r]++;idx++;updateStats();setTimeout(renderFlash,80);}
  
-function setDir(d){
-  dir=d;
-  $('dirKE').classList.toggle('active',d==='ke');
-  $('dirEK').classList.toggle('active',d==='ek');
-  scores={good:0,hard:0,wrong:0};
-  buildDeck();
-  if(tab==='flash') renderFlash();
-  else if(tab==='quiz') renderQuiz();
+function renderQuiz(){
+  quizLocked=false;$('quizFb').textContent='';$('quizFb').className='quiz-fb';$('donePanel').classList.remove('show');
+  if(idx>=deck.length){$('quizPanel').classList.add('hidden');showDone();return;}
+  var w=deck[idx],pool=filtered();if(pool.length<4){alert('Need at least 4 words for quiz.');return;}
+  var wrongs=shuffle(pool.filter(function(x){return x.kor!==w.kor;})).slice(0,3);var opts=shuffle([w].concat(wrongs));
+  if(dir==='ke'){$('quizPrompt').textContent='What does this mean?';$('quizWord').className='card-kor';$('quizWord').textContent=w.kor;$('quizRom').textContent=w.rom;}
+  else{$('quizPrompt').textContent='Which Korean word means…';$('quizWord').className='card-eng';$('quizWord').textContent=w.eng;$('quizRom').textContent='';}
+  var el=$('quizOpts');el.innerHTML='';
+  opts.forEach(function(opt){var btn=document.createElement('button');btn.className='quiz-opt';btn.textContent=dir==='ke'?opt.eng:(opt.kor+(opt.rom?' ('+opt.rom+')':''));btn.onclick=function(){answerQuiz(btn,opt,w);};el.appendChild(btn);});
   updateStats();
 }
+function answerQuiz(btn,chosen,correct){
+  if(quizLocked)return;quizLocked=true;document.querySelectorAll('#quizOpts .quiz-opt').forEach(function(b){b.onclick=null;});
+  if(chosen.kor===correct.kor){btn.className='quiz-opt correct';scores.good++;ratings[correct.kor]='good';$('quizFb').textContent='✓ Correct!';$('quizFb').className='quiz-fb ok';}
+  else{btn.className='quiz-opt wrong';scores.wrong++;ratings[correct.kor]='wrong';var label=dir==='ke'?correct.eng:correct.kor;document.querySelectorAll('#quizOpts .quiz-opt').forEach(function(b){if(b.textContent.indexOf(label)===0)b.className='quiz-opt correct';});$('quizFb').textContent='✗ Answer: '+(dir==='ke'?correct.eng:correct.kor);$('quizFb').className='quiz-fb no';}
+  idx++;updateStats();setTimeout(renderQuiz,1500);
+}
+function renderBrowse(){
+  var search=($('browseSearch').value||'').toLowerCase().trim();var base=filtered();
+  var words=search?base.filter(function(w){return w.kor.indexOf(search)>-1||w.eng.toLowerCase().indexOf(search)>-1||(w.rom&&w.rom.toLowerCase().indexOf(search)>-1);}):base;
+  $('browseCount').textContent=words.length+' word'+(words.length===1?'':'s');var list=$('browseList');list.innerHTML='';
+  words.forEach(function(w){var r=ratings[w.kor];var dot=r==='good'?' 🟢':r==='hard'?' 🟡':r==='wrong'?' 🔴':'';var d=document.createElement('div');d.className='browse-card';d.innerHTML='<div class="browse-kor">'+w.kor+dot+'</div><div class="browse-rom">'+(w.rom||'')+'</div><div class="browse-eng">'+w.eng+'</div><div class="browse-meta"><span class="browse-cat">'+w.cat+'</span>'+(w.mod?'<span class="browse-mod">M'+w.mod+'</span>':'')+'</div>';list.appendChild(d);});
+}
+function showDone(){$('donePanel').classList.add('show');var total=scores.good+scores.hard+scores.wrong,pct=total?Math.round(scores.good/total*100):0;var msg=pct>=80?'🔥 Excellent!':pct>=60?'👍 Good work!':'💪 Keep going!';$('doneStats').innerHTML=msg+'<br>Got it: <b>'+scores.good+'</b> | Hard: <b>'+scores.hard+'</b> | Again: <b>'+scores.wrong+'</b><br>Accuracy: <b>'+pct+'%</b>';}
+function restart(){scores={good:0,hard:0,wrong:0};$('donePanel').classList.remove('show');buildDeck();if(tab==='flash'){$('flashPanel').style.display='block';renderFlash();}else if(tab==='quiz'){$('quizPanel').classList.remove('hidden');renderQuiz();}updateStats();}
  
+// ════════════════════ VERBS ════════════════════
+var verbTab='table',selVMod=0;
+var vDeck=[],vIdx=0,vFlipped=false,vScores={good:0,hard:0,wrong:0},vRatings={},vQuizLocked=false;
+var TENSE_LABELS={pres:'Present 현재',past:'Past 과거',fut:'Future 미래'};
+var TENSE_Q={pres:'What is the PRESENT tense of…',past:'What is the PAST tense of…',fut:'What is the FUTURE tense of…'};
+ 
+function filteredVerbs(){return selVMod===0?verbs:verbs.filter(function(v){return v.mod===selVMod;});}
+function buildVModFilter(){
+  var mods=[0],seen={};verbs.forEach(function(v){if(v.mod&&!seen[v.mod]){seen[v.mod]=1;mods.push(v.mod);}});mods.sort(function(a,b){return a-b;});
+  var row=$('verbModRow');row.innerHTML='';
+  mods.forEach(function(m){var btn=document.createElement('button');btn.className='vmod-btn'+(m===selVMod?' active':'');btn.textContent=m===0?'All':'M'+m;btn.onclick=function(){selVMod=m;vScores={good:0,hard:0,wrong:0};buildVModFilter();triggerVerbRender();};row.appendChild(btn);});
+}
+function buildVDeck(){
+  var w=filteredVerbs();var cards=[];
+  w.forEach(function(v){['pres','past','fut'].forEach(function(t){cards.push({v:v,tense:t});});});
+  vDeck=[].concat(shuffle(cards.filter(function(c){return vRatings[c.v.kor+c.tense]==='wrong';})),shuffle(cards.filter(function(c){return vRatings[c.v.kor+c.tense]==='hard';})),shuffle(cards.filter(function(c){return!vRatings[c.v.kor+c.tense];})),shuffle(cards.filter(function(c){return vRatings[c.v.kor+c.tense]==='good';})));
+  vIdx=0;
+}
+function updateVStats(){$('vsTotal').textContent=filteredVerbs().length;$('vsGood').textContent=vScores.good;$('vsHard').textContent=vScores.hard;$('vsWrong').textContent=vScores.wrong;var pct=vDeck.length?Math.round(vIdx/vDeck.length*100):0;$('verbProgressFill').style.width=pct+'%';$('verbProgressLabel').textContent=vIdx+'/'+vDeck.length;}
+ 
+function renderVerbTable(){
+  var search=($('verbSearch').value||'').toLowerCase().trim();var base=filteredVerbs();
+  var words=search?base.filter(function(v){return v.kor.indexOf(search)>-1||v.eng.toLowerCase().indexOf(search)>-1;}):base;
+  $('verbCount').textContent=words.length+' verb'+(words.length===1?'':'s');var tbody=$('conjBody');tbody.innerHTML='';
+  words.forEach(function(v){var tr=document.createElement('tr');tr.innerHTML='<td><span class="conj-kor">'+v.kor+'</span><span class="conj-rom">'+v.rom+'</span><span class="conj-eng">'+v.eng+'</span><span class="conj-mod">'+(v.mod?'Module '+v.mod:'')+'</span></td><td><span class="conj-tense" style="color:#5bbf8a">'+v.pres+'</span></td><td><span class="conj-tense" style="color:#e05a5a">'+v.past+'</span></td><td><span class="conj-tense" style="color:#4a90d9">'+v.fut+'</span></td>';tbody.appendChild(tr);});
+}
+ 
+function renderVFlash(){
+  vFlipped=false;$('vrateRow').classList.add('hidden');$('vrateHint').textContent='';$('vdonePanel').classList.remove('show');
+  if(vIdx>=vDeck.length){$('verbFlashPanel').classList.add('hidden');showVDone();return;}
+  $('verbFlashPanel').classList.remove('hidden');var card=vDeck[vIdx];var v=card.v;
+  $('vcardMod').textContent=v.mod?'M'+v.mod:'';$('vcardLabel').textContent=TENSE_Q[card.tense];$('vcardLabel').className='card-label tense';
+  $('vcardMain').className='card-kor';$('vcardMain').textContent=v.kor;$('vcardSub').textContent=v.eng;$('vcardHint').textContent='tap to reveal';
+  updateVStats();
+}
+function vflipCard(){
+  if(vIdx>=vDeck.length||vFlipped)return;vFlipped=true;var card=vDeck[vIdx];var v=card.v;
+  $('vcardLabel').textContent=TENSE_LABELS[card.tense];$('vcardMain').textContent=v[card.tense];$('vcardSub').textContent='';$('vcardHint').textContent='';
+  $('vrateRow').classList.remove('hidden');$('vrateHint').textContent='How did you do?';
+  speak(v[card.tense],'vspeakBtn');
+}
+function vrate(r){if(!vFlipped||vIdx>=vDeck.length)return;vRatings[vDeck[vIdx].v.kor+vDeck[vIdx].tense]=r;vScores[r]++;vIdx++;updateVStats();setTimeout(renderVFlash,80);}
+ 
+function renderVQuiz(){
+  vQuizLocked=false;$('vquizFb').textContent='';$('vquizFb').className='quiz-fb';$('vdonePanel').classList.remove('show');
+  if(vIdx>=vDeck.length){$('verbQuizPanel').classList.add('hidden');showVDone();return;}
+  var pool=filteredVerbs();if(pool.length<4){alert('Need at least 4 verbs for quiz.');return;}
+  var card=vDeck[vIdx];var v=card.v;var tense=card.tense;
+  var tenseNames={pres:'present (현재)',past:'past (과거)',fut:'future (미래)'};
+  $('vquizPrompt').textContent='What is the '+tenseNames[tense]+' tense of…';
+  $('vquizWord').className='card-kor';$('vquizWord').textContent=v.kor;$('vquizSub').textContent=v.eng;
+  var wrongs=shuffle(pool.filter(function(x){return x.kor!==v.kor;})).slice(0,3);
+  var opts=shuffle([{label:v[tense],correct:true}].concat(wrongs.map(function(w){return{label:w[tense],correct:false};})));
+  var el=$('vquizOpts');el.innerHTML='';
+  opts.forEach(function(opt){var btn=document.createElement('button');btn.className='quiz-opt';btn.textContent=opt.label;btn.onclick=function(){answerVQuiz(btn,opt.correct,v,tense);};el.appendChild(btn);});
+  updateVStats();
+}
+function answerVQuiz(btn,correct,v,tense){
+  if(vQuizLocked)return;vQuizLocked=true;document.querySelectorAll('#vquizOpts .quiz-opt').forEach(function(b){b.onclick=null;});
+  if(correct){btn.className='quiz-opt correct';vScores.good++;vRatings[v.kor+tense]='good';$('vquizFb').textContent='✓ Correct! '+v[tense];$('vquizFb').className='quiz-fb ok';speak(v[tense],'vquizSpeakBtn');}
+  else{btn.className='quiz-opt wrong';vScores.wrong++;vRatings[v.kor+tense]='wrong';document.querySelectorAll('#vquizOpts .quiz-opt').forEach(function(b){if(b.textContent===v[tense])b.className='quiz-opt correct';});$('vquizFb').textContent='✗ Answer: '+v[tense];$('vquizFb').className='quiz-fb no';}
+  vIdx++;updateVStats();setTimeout(renderVQuiz,1500);
+}
+function showVDone(){$('vdonePanel').classList.add('show');var total=vScores.good+vScores.hard+vScores.wrong,pct=total?Math.round(vScores.good/total*100):0;var msg=pct>=80?'🔥 Excellent!':pct>=60?'👍 Good work!':'💪 Keep going!';$('vdoneStats').innerHTML=msg+'<br>Got it: <b>'+vScores.good+'</b> | Hard: <b>'+vScores.hard+'</b> | Again: <b>'+vScores.wrong+'</b><br>Accuracy: <b>'+pct+'%</b>';}
+function vrestart(){vScores={good:0,hard:0,wrong:0};$('vdonePanel').classList.remove('show');buildVDeck();if(verbTab==='vflash'){$('verbFlashPanel').classList.remove('hidden');renderVFlash();}else if(verbTab==='vquiz'){$('verbQuizPanel').classList.remove('hidden');renderVQuiz();}updateVStats();}
+ 
+// ════════════════════ TAB SWITCHING ════════════════════
+function switchTab(t){
+  tab=t;
+  ['flash','quiz','verbs','browse'].forEach(function(x){if($('tab'+x.charAt(0).toUpperCase()+x.slice(1)))$('tab'+x.charAt(0).toUpperCase()+x.slice(1)).classList.toggle('active',x===t);});
+  $('flashPanel').style.display=t==='flash'?'block':'none';
+  ['quizPanel','verbTablePanel','verbFlashPanel','verbQuizPanel','browsePanel'].forEach(function(id){if($(id))$(id).classList.add('hidden');});
+  if(t==='quiz')$('quizPanel').classList.remove('hidden');
+  else if(t==='browse')$('browsePanel').classList.remove('hidden');
+  $('vocabFilters').classList.toggle('hidden',t==='verbs');
+  $('verbFilters').classList.toggle('hidden',t!=='verbs');
+  $('donePanel').classList.remove('show');$('vdonePanel').classList.remove('show');
+  if(t==='verbs'){triggerVerbRender();}
+  else{scores={good:0,hard:0,wrong:0};buildDeck();triggerRender();}
+}
 function triggerRender(){
   $('donePanel').classList.remove('show');
   if(tab==='flash'){$('flashPanel').style.display='block';renderFlash();}
   else if(tab==='quiz'){$('quizPanel').classList.remove('hidden');renderQuiz();}
-  else renderBrowse();
+  else if(tab==='browse')renderBrowse();
   updateStats();
 }
- 
-// ── FLASHCARD ──────────────────────────────────
-function renderFlash(){
-  flipped=false;
-  $('rateRow').classList.add('hidden');
-  $('rateHint').textContent='';
-  $('donePanel').classList.remove('show');
- 
-  if(idx>=deck.length){
-    $('flashPanel').style.display='none';
-    showDone(); return;
-  }
-  $('flashPanel').style.display='block';
-  var w=deck[idx];
-  $('cardMod').textContent=w.mod?'Module '+w.mod:'';
- 
-  if(dir==='ke'){
-    $('cardLabel').textContent='Korean'; $('cardLabel').className='card-label';
-    $('cardMain').className='card-kor'; $('cardMain').textContent=w.kor;
-    $('cardSub').textContent=w.rom;
-  } else {
-    $('cardLabel').textContent='English'; $('cardLabel').className='card-label';
-    $('cardMain').className='card-eng'; $('cardMain').textContent=w.eng;
-    $('cardSub').textContent='';
-  }
-  $('cardHint').textContent='tap to reveal';
-  updateStats();
-}
- 
-function flipCard(){
-  if(idx>=deck.length||flipped) return;
-  flipped=true;
-  var w=deck[idx];
-  $('cardLabel').textContent=w.cat; $('cardLabel').className='card-label cat';
-  if(dir==='ke'){
-    $('cardMain').className='card-eng'; $('cardMain').textContent=w.eng;
-    $('cardSub').textContent='';
-  } else {
-    $('cardMain').className='card-kor'; $('cardMain').textContent=w.kor;
-    $('cardSub').textContent=w.rom;
-  }
-  $('cardHint').textContent='';
-  $('rateRow').classList.remove('hidden');
-  $('rateHint').textContent='How did you do?';
-}
- 
-function rate(r){
-  if(!flipped||idx>=deck.length) return;
-  ratings[deck[idx].kor]=r; scores[r]++; idx++;
-  updateStats();
-  setTimeout(renderFlash,80);
-}
- 
-// ── QUIZ ───────────────────────────────────────
-function renderQuiz(){
-  quizLocked=false;
-  $('quizFb').textContent=''; $('quizFb').className='quiz-fb';
-  $('donePanel').classList.remove('show');
- 
-  if(idx>=deck.length){
-    $('quizPanel').classList.add('hidden');
-    showDone(); return;
-  }
-  var w=deck[idx];
-  var pool=filtered();
-  // Need at least 4 words for quiz
-  if(pool.length<4){
-    $('quizPanel').classList.add('hidden');
-    $('donePanel').classList.remove('show');
-    $('flashPanel').style.display='block';
-    alert('Quiz needs at least 4 words. Switch to Flashcards or select more words.');
-    return;
-  }
-  var wrongs=shuffle(pool.filter(function(x){return x.kor!==w.kor;})).slice(0,3);
-  var opts=shuffle([w].concat(wrongs));
- 
-  if(dir==='ke'){
-    $('quizPrompt').textContent='What does this mean in English?';
-    $('quizWord').className='card-kor'; $('quizWord').textContent=w.kor;
-    $('quizRom').textContent=w.rom;
-  } else {
-    $('quizPrompt').textContent='Which Korean word means…';
-    $('quizWord').className='card-eng'; $('quizWord').textContent=w.eng;
-    $('quizRom').textContent='';
-  }
- 
-  var el=$('quizOpts'); el.innerHTML='';
-  opts.forEach(function(opt){
-    var btn=document.createElement('button');
-    btn.className='quiz-opt';
-    btn.textContent=dir==='ke'?opt.eng:(opt.kor+(opt.rom?' ('+opt.rom+')':''));
-    btn.onclick=function(){answerQuiz(btn,opt,w);};
-    el.appendChild(btn);
+function setVerbTab(vt){
+  verbTab=vt;
+  ['table','vflash','vquiz'].forEach(function(x){
+    if($('vtab'+x.charAt(0).toUpperCase()+x.slice(1)))$('vtab'+x.charAt(0).toUpperCase()+x.slice(1)).classList.toggle('active',x===vt);
   });
-  updateStats();
+  $('verbTablePanel').classList.toggle('hidden',vt!=='table');
+  $('verbFlashPanel').classList.toggle('hidden',vt!=='vflash');
+  $('verbQuizPanel').classList.toggle('hidden',vt!=='vquiz');
+  var showProg=vt!=='table';
+  $('verbProgressRow').style.display=showProg?'flex':'none';
+  $('verbStats').style.display=showProg?'grid':'none';
+  $('vdonePanel').classList.remove('show');
+  triggerVerbRender();
+}
+function triggerVerbRender(){
+  $('vdonePanel').classList.remove('show');
+  buildVDeck();
+  if(verbTab==='table')renderVerbTable();
+  else if(verbTab==='vflash')renderVFlash();
+  else if(verbTab==='vquiz')renderVQuiz();
+  updateVStats();
 }
  
-function answerQuiz(btn,chosen,correct){
-  if(quizLocked) return;
-  quizLocked=true;
-  document.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=null;});
-  if(chosen.kor===correct.kor){
-    btn.className='quiz-opt correct';
-    scores.good++; ratings[correct.kor]='good';
-    $('quizFb').textContent='✓ Correct!'; $('quizFb').className='quiz-fb ok';
-  } else {
-    btn.className='quiz-opt wrong';
-    scores.wrong++; ratings[correct.kor]='wrong';
-    var label=dir==='ke'?correct.eng:correct.kor;
-    document.querySelectorAll('.quiz-opt').forEach(function(b){
-      if(b.textContent.indexOf(label)===0) b.className='quiz-opt correct';
-    });
-    $('quizFb').textContent='✗ Answer: '+(dir==='ke'?correct.eng:correct.kor);
-    $('quizFb').className='quiz-fb no';
-  }
-  idx++; updateStats();
-  setTimeout(renderQuiz,1500);
-}
- 
-// ── BROWSE ─────────────────────────────────────
-function renderBrowse(){
-  var search=($('browseSearch').value||'').toLowerCase().trim();
-  var base=filtered();
-  var words=search?base.filter(function(w){
-    return w.kor.indexOf(search)>-1||
-           w.eng.toLowerCase().indexOf(search)>-1||
-           (w.rom&&w.rom.toLowerCase().indexOf(search)>-1);
-  }):base;
- 
-  $('browseCount').textContent=words.length+' word'+(words.length===1?'':'s');
-  var list=$('browseList'); list.innerHTML='';
-  words.forEach(function(w){
-    var r=ratings[w.kor];
-    var dot=r==='good'?' 🟢':r==='hard'?' 🟡':r==='wrong'?' 🔴':'';
-    var d=document.createElement('div');
-    d.className='browse-card';
-    d.innerHTML='<div class="browse-kor">'+w.kor+dot+'</div>'+
-      '<div class="browse-rom">'+(w.rom||'')+'</div>'+
-      '<div class="browse-eng">'+w.eng+'</div>'+
-      '<div class="browse-meta">'+
-        '<span class="browse-cat">'+w.cat+'</span>'+
-        (w.mod?'<span class="browse-mod">M'+w.mod+'</span>':'')+'</div>';
-    list.appendChild(d);
-  });
-}
- 
-// ── DONE ───────────────────────────────────────
-function showDone(){
-  $('donePanel').classList.add('show');
-  var total=scores.good+scores.hard+scores.wrong;
-  var pct=total?Math.round(scores.good/total*100):0;
-  var msg=pct>=80?'🔥 Excellent!':pct>=60?'👍 Good work!':'💪 Keep going!';
-  $('doneStats').innerHTML=msg+'<br>Got it: <b>'+scores.good+'</b> &nbsp;|&nbsp; Hard: <b>'+scores.hard+'</b> &nbsp;|&nbsp; Again: <b>'+scores.wrong+'</b><br>Accuracy: <b>'+pct+'%</b><br><small style="color:#555">Words rated Hard or Again appear first next time</small>';
-}
- 
-function restart(){
-  scores={good:0,hard:0,wrong:0};
-  $('donePanel').classList.remove('show');
-  buildDeck();
-  if(tab==='flash'){$('flashPanel').style.display='block';renderFlash();}
-  else if(tab==='quiz'){$('quizPanel').classList.remove('hidden');renderQuiz();}
-  updateStats();
-}
- 
- 
-// ── SPEECH ────────────────────────────────────
-var synth = window.speechSynthesis;
-var korVoice = null;
- 
-function loadKoreanVoice(){
-  var voices = synth.getVoices();
-  // Prefer a ko-KR voice
-  korVoice = voices.find(function(v){ return v.lang==='ko-KR'; }) ||
-             voices.find(function(v){ return v.lang.startsWith('ko'); }) ||
-             null;
-}
- 
-// Voices load async on iOS — listen for the event
-if(synth.onvoiceschanged !== undefined){
-  synth.onvoiceschanged = loadKoreanVoice;
-}
-loadKoreanVoice();
- 
-function speak(text, btnId){
-  if(!synth) return;
-  synth.cancel();
- 
-  // Re-try voice load in case it wasn't ready
-  if(!korVoice) loadKoreanVoice();
- 
-  var utt = new SpeechSynthesisUtterance(text);
-  utt.lang = 'ko-KR';
-  utt.rate = 0.85;
-  if(korVoice) utt.voice = korVoice;
- 
-  var btn = btnId ? document.getElementById(btnId) : null;
-  if(btn){ btn.classList.add('speaking'); }
-  utt.onend = function(){ if(btn) btn.classList.remove('speaking'); };
-  utt.onerror = function(){ if(btn) btn.classList.remove('speaking'); };
- 
-  synth.speak(utt);
-}
- 
-function speakCurrent(){
-  if(idx >= deck.length) return;
-  var w = deck[idx];
-  // Always speak the Korean word regardless of direction
-  speak(w.kor, 'speakBtn');
-}
- 
-function speakQuizWord(){
-  if(idx >= deck.length) return;
-  var w = deck[idx];
-  speak(w.kor, 'quizSpeakBtn');
-}
- 
-// ── INIT ───────────────────────────────────────
-buildModFilter();
-buildCatFilter();
-buildDeck();
-renderFlash();
-updateStats();
+// ════════════════════ INIT ════════════════════
+buildModFilter();buildCatFilter();buildVModFilter();
+buildDeck();$('flashPanel').style.display='block';renderFlash();updateStats();
+buildVDeck();
 </script>
 </body>
 </html>
